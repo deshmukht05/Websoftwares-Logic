@@ -1,0 +1,93 @@
+{
+  "siteOrigin": "https://websolutions.edu.in",
+  "navItems": [
+    { "id": "home", "label": "Home", "path": "/" },
+    { "id": "services", "label": "Services", "path": "/services" },
+    { "id": "courses", "label": "Courses", "path": "/courses" },
+    { "id": "verify", "label": "Verify", "path": "/verify.html" },
+    { "id": "careers", "label": "Careers", "path": "/careers" },
+    { "id": "contact", "label": "Contact", "path": "/contact" }
+  ],
+  "footerColumns": [
+    {
+      "title": "Core Solutions",
+      "links": [
+        { "label": "Business Websites", "path": "/services" },
+        { "label": "Custom Billing & Software", "path": "/services" },
+        { "label": "Live Project IT Training", "path": "/courses" },
+        { "label": "Featured Work", "path": "/projects" }
+      ]
+    },
+    {
+      "title": "Explore & Verify",
+      "links": [
+        { "label": "All Coding Courses", "path": "/courses" },
+        { "label": "Verify Certificate (verify.html)", "path": "/verify.html" },
+        { "label": "Careers & Internships", "path": "/careers" },
+        { "label": "Client & Student Portal", "path": "/portal" }
+      ]
+    }
+  ],
+  "routeSeo": {
+    "/": {
+      "title": "Web Solutions | Coding Courses, Business Websites & Custom Billing Software",
+      "description": "Launch your tech career with live project IT training in C, C++, Full-Stack React & Python, or scale your business with custom websites and GST billing software.",
+      "schemaType": "Organization",
+      "robots": "index, follow"
+    },
+    "/services": {
+      "title": "Software & Web Services | Business Websites & Custom Billing - Web Solutions",
+      "description": "Custom business websites, GST billing & inventory software, and enterprise QA solutions.",
+      "schemaType": "Service",
+      "robots": "index, follow"
+    },
+    "/courses": {
+      "title": "Coding Courses & Live Project IT Training | Web Solutions EdTech",
+      "description": "Compare our beginner-to-job-ready coding tracks with live mentor sessions, capstone projects, and QR-verifiable certificates.",
+      "schemaType": "ItemList",
+      "robots": "index, follow"
+    },
+    "/projects": {
+      "title": "Featured Live Projects & Case Studies | Web Solutions",
+      "description": "Explore production web apps, GST billing platforms, and edtech portals engineered by Web Solutions.",
+      "schemaType": "CollectionPage",
+      "robots": "index, follow"
+    },
+    "/verify.html": {
+      "title": "Verify Certificate (verify.html) | Web Solutions Credential Registry",
+      "description": "Verify the authenticity of Web Solutions completion certificates using the unique reference number or QR link.",
+      "schemaType": "WebPage",
+      "robots": "index, follow"
+    },
+    "/careers": {
+      "title": "Careers & Internships | Web Solutions",
+      "description": "Search and filter open engineering, QA testing, design, and live coding mentor roles at Web Solutions.",
+      "schemaType": "CollectionPage",
+      "robots": "index, follow"
+    },
+    "/contact": {
+      "title": "Contact & Request Free Quote or Demo | Web Solutions",
+      "description": "Book a free live coding demo or request a custom software quote from our engineering team in Nagpur, India.",
+      "schemaType": "ContactPage",
+      "robots": "index, follow"
+    },
+    "/login": {
+      "title": "Sign In | Web Solutions Client & Student Portal",
+      "description": "Secure authenticated login for enrolled students, clients, and administrators.",
+      "schemaType": "WebPage",
+      "robots": "noindex, nofollow"
+    },
+    "/register": {
+      "title": "Create Account | Web Solutions Client & Student Portal",
+      "description": "Register for a Web Solutions student or client account.",
+      "schemaType": "WebPage",
+      "robots": "noindex, nofollow"
+    },
+    "/portal": {
+      "title": "Client & Training Progress Portal | Web Solutions",
+      "description": "Protected portal for tracking enrolled coding course modules and micro-lessons.",
+      "schemaType": "WebPage",
+      "robots": "noindex, nofollow"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "proj-gst-billing",
+    "featured": true,
+    "title": "VyaparFlow — Custom GST Billing & Inventory Suite",
+    "client": "Retail & Wholesale Distributors (Nagpur)",
+    "summary": "A multi-branch billing, barcode stock tracking, and automated GST invoice platform engineered for fast counter checkouts with zero-downtime cloud sync.",
+    "metrics": "Multi-branch sync · Automated GST PDF invoices",
+    "tags": ["React.js", "Tailwind CSS", "Node.js", "MySQL", "PDF Engine"],
+    "liveStatus": "Live in Production",
+    "gradient": "from-[#CE4F2F] via-[#5C2113] to-[#0A0A0C]"
+  },
+  {
+    "id": "proj-edtech-portal",
+    "featured": true,
+    "title": "WebSolutions LMS & QR Certificate Registry",
+    "client": "Web Solutions EdTech Division",
+    "summary": "End-to-end learning portal featuring live batch tracking, micro-lesson progress analytics, RBAC authentication, and instant public QR certificate verification.",
+    "metrics": "Live batch tracking · Instant QR verification",
+    "tags": ["React.js", "RBAC", "Express", "REST API", "Technical SEO"],
+    "liveStatus": "Live Platform",
+    "gradient": "from-[#1C1C22] via-[#2D1410] to-[#0A0A0C]"
+  },
+  {
+    "id": "proj-clinic-web",
+    "featured": false,
+    "title": "MedCare Diagnostics — High-Conversion Business Website",
+    "client": "Regional Healthcare Network",
+    "summary": "SEO-first medical diagnostics web presence with structured schema markup, online home-collection booking, and fast mobile Core Web Vitals.",
+    "metrics": "Mobile-first SEO · Online booking funnel",
+    "tags": ["React.js", "Tailwind CSS", "Schema.org", "Responsive UI"],
+    "liveStatus": "Live in Production",
+    "gradient": "from-[#A93C21] via-[#3A160E] to-[#0A0A0C]"
+  }
+]

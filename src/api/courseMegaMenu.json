@@ -1,0 +1,73 @@
+{
+  "columns": [
+    {
+      "id": "frontend-web",
+      "title": "Frontend Development",
+      "links": [
+        { "label": "HTML5 & Semantic Markup", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "CSS3 & Tailwind CSS", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "Modern JavaScript (ES6+)", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "React.js & Hooks", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "Next.js Fundamentals", "path": "/courses?category=Web%20Development" },
+        { "label": "Responsive Web Design", "path": "/courses?category=Web%20Development" },
+        { "label": "Technical SEO & Performance", "path": "/courses?category=Web%20Development" }
+      ]
+    },
+    {
+      "id": "backend-fullstack",
+      "title": "Backend & Full-Stack",
+      "links": [
+        { "label": "Full-Stack React, Node.js & SQL", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "MERN Stack Development", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "Node.js & Express REST APIs", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "Python & FastAPI Backend", "path": "/courses/python-backend-automation-track" },
+        { "label": "PHP & MySQL Web Apps", "path": "/courses?category=Web%20Development" },
+        { "label": "JWT Auth, Cookies & RBAC", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "SQL & Database Schema Design", "path": "/courses/fullstack-react-node-live-project" }
+      ]
+    },
+    {
+      "id": "software-testing",
+      "title": "Software Testing & QA",
+      "links": [
+        { "label": "Manual Testing & STLC", "path": "/courses/software-testing-qa-internship-track" },
+        { "label": "Playwright Test Automation", "path": "/courses/software-testing-qa-internship-track" },
+        { "label": "Selenium WebDriver", "path": "/courses/software-testing-qa-internship-track" },
+        { "label": "Cypress E2E Testing", "path": "/courses?category=Quality%20Assurance" },
+        { "label": "API Testing with Postman", "path": "/courses/software-testing-qa-internship-track" },
+        { "label": "Jira & Defect Lifecycle", "path": "/courses/software-testing-qa-internship-track" },
+        { "label": "SQL Validation for QA", "path": "/courses/software-testing-qa-internship-track" },
+        { "label": "Regression & Staging QA Labs", "path": "/courses/software-testing-qa-internship-track" }
+      ]
+    },
+    {
+      "id": "core-programming",
+      "title": "Core Programming",
+      "links": [
+        { "label": "C Programming Foundations", "path": "/courses/c-cpp-programming-foundations" },
+        { "label": "C++17, OOP & STL", "path": "/courses/c-cpp-programming-foundations" },
+        { "label": "Data Structures & Algorithms", "path": "/courses/c-cpp-programming-foundations" },
+        { "label": "Python & Automation", "path": "/courses/python-backend-automation-track" },
+        { "label": "Git & GitHub Workflows", "path": "/courses" }
+      ],
+      "tagsTitle": "One language or tool",
+      "tags": [
+        { "label": "HTML", "path": "/courses?q=HTML" },
+        { "label": "CSS", "path": "/courses?q=Tailwind" },
+        { "label": "JavaScript", "path": "/courses?q=React" },
+        { "label": "React", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "Node.js", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "MySQL", "path": "/courses/fullstack-react-node-live-project" },
+        { "label": "Playwright", "path": "/courses/software-testing-qa-internship-track" },
+        { "label": "Postman", "path": "/courses/software-testing-qa-internship-track" },
+        { "label": "Jira", "path": "/courses/software-testing-qa-internship-track" },
+        { "label": "C", "path": "/courses/c-cpp-programming-foundations" },
+        { "label": "C++", "path": "/courses/c-cpp-programming-foundations" }
+      ]
+    }
+  ],
+  "footerLinks": [
+    { "label": "All courses", "path": "/courses" },
+    { "label": "Compare learning plans", "path": "/courses#compare" }
+  ]
+}

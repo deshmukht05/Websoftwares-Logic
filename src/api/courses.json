@@ -1,0 +1,161 @@
+{
+  "categories": ["All", "Core Programming", "Web Development", "Backend & Automation", "Quality Assurance"],
+  "tracks": [
+    {
+      "id": "cpp-foundations",
+      "slug": "c-cpp-programming-foundations",
+      "title": "C & C++ Programming Foundations",
+      "category": "Core Programming",
+      "level": "Beginner to Intermediate",
+      "duration": "8 Weeks (Live Online)",
+      "price": "₹4,999",
+      "originalPrice": "₹7,999",
+      "rating": 4.9,
+      "students": 420,
+      "nextBatch": "Starts Jan 12, 2027",
+      "badge": "Most Popular",
+      "shortDesc": "Master pointers, memory management, OOP, and STL through daily live coding labs and a capstone CLI billing engine.",
+      "tags": ["C", "C++17", "OOP", "STL", "DSA Basics"],
+      "outcomes": [
+        "Write clean, memory-safe C and modern C++ code from scratch",
+        "Build a file-backed Mini Billing & Inventory CLI application",
+        "Earn a QR-verifiable completion certificate listed in verify.html",
+        "Daily Google Meet mentor sessions + downloadable PDF coding handbook"
+      ],
+      "syllabus": [
+        { "week": "Weeks 1–2", "title": "C Fundamentals, Control Flow & Memory Model", "topics": "Variables, pointers, arrays, functions, stack vs heap." },
+        { "week": "Weeks 3–4", "title": "Structures, File I/O & Modular C Programs", "topics": "Structs, binary file persistence, debugging with GDB." },
+        { "week": "Weeks 5–6", "title": "Object-Oriented C++ & Memory Safety", "topics": "Classes, constructors, inheritance, polymorphism, smart pointers." },
+        { "week": "Weeks 7–8", "title": "STL, Problem Solving & Capstone Project", "topics": "Vectors, maps, sorting algorithms, live code review & certification." }
+      ]
+    },
+    {
+      "id": "fullstack-react-node",
+      "slug": "fullstack-react-node-live-project",
+      "title": "Full-Stack React, Node.js & SQL Live Track",
+      "category": "Web Development",
+      "level": "Intermediate",
+      "duration": "12 Weeks (Live Project)",
+      "price": "₹11,999",
+      "originalPrice": "₹16,999",
+      "rating": 4.9,
+      "students": 315,
+      "nextBatch": "Starts Jan 19, 2027",
+      "badge": "Job Ready",
+      "shortDesc": "Build production SaaS apps with React.js, Tailwind CSS, Express, JWT Auth, and MySQL—deployed live with CI/CD.",
+      "tags": ["React.js", "Tailwind CSS", "Node.js", "JWT", "MySQL"],
+      "outcomes": [
+        "Architect multi-page React SPAs with technical SEO & responsive UI",
+        "Implement secure server-side JWT authentication, RBAC, and REST APIs",
+        "Deploy a full-stack client project with Git, Docker & cloud DB",
+        "Portfolio review + mock technical interviews with senior engineers"
+      ],
+      "syllabus": [
+        { "week": "Weeks 1–3", "title": "Modern JavaScript, React Hooks & Tailwind CSS", "topics": "ES6+, component architecture, state patterns, responsive design." },
+        { "week": "Weeks 4–6", "title": "Node.js, Express REST APIs & SQL Databases", "topics": "Schema design, parameterized SQL queries, validation, error handling." },
+        { "week": "Weeks 7–9", "title": "Server-Side Auth, HttpOnly JWT & RBAC", "topics": "bcrypt hashing, signed HttpOnly cookies, protected routes, 401 refresh flows." },
+        { "week": "Weeks 10–12", "title": "Live Client Capstone & Cloud Deployment", "topics": "Production builds, SEO audit, Docker basics, live demo day." }
+      ]
+    },
+    {
+      "id": "python-automation",
+      "slug": "python-backend-automation-track",
+      "title": "Python Programming & Automation Engineering",
+      "category": "Backend & Automation",
+      "level": "Beginner Friendly",
+      "duration": "8 Weeks (Live Online)",
+      "price": "₹6,499",
+      "originalPrice": "₹9,999",
+      "rating": 4.8,
+      "students": 280,
+      "nextBatch": "Starts Jan 26, 2027",
+      "badge": "High Demand",
+      "shortDesc": "Automate workflows, parse data, build FastAPI microservices, and integrate AI APIs with real production scripts.",
+      "tags": ["Python 3", "FastAPI", "SQLite", "Automation", "APIs"],
+      "outcomes": [
+        "Master Pythonic data structures, OOP, and async programming",
+        "Build automated PDF/Excel reporting and API integration pipelines",
+        "Create and document REST backends with FastAPI",
+        "Receive verified certificate + GitHub portfolio showcase"
+      ],
+      "syllabus": [
+        { "week": "Weeks 1–2", "title": "Core Python, Data Structures & Scripting", "topics": "Lists, dicts, comprehensions, virtual environments, file handling." },
+        { "week": "Weeks 3–4", "title": "OOP, Error Handling & Automation Libraries", "topics": "Modular packages, CSV/Excel/PDF automation, CLI tools." },
+        { "week": "Weeks 5–6", "title": "REST APIs with FastAPI & Database Integration", "topics": "Pydantic models, SQLite/PostgreSQL, auth dependencies." },
+        { "week": "Weeks 7–8", "title": "Testing, Deployment & Capstone", "topics": "Pytest, API integration project, live presentation." }
+      ]
+    },
+    {
+      "id": "software-testing-qa",
+      "slug": "software-testing-qa-internship-track",
+      "title": "Software Testing & QA Automation Bootcamp",
+      "category": "Quality Assurance",
+      "level": "Beginner to Pro",
+      "duration": "10 Weeks (With Live QA)",
+      "price": "₹7,499",
+      "originalPrice": "₹10,999",
+      "rating": 4.8,
+      "students": 195,
+      "nextBatch": "Starts Feb 2, 2027",
+      "badge": "Live QA Lab",
+      "shortDesc": "Learn manual testing, bug lifecycle, API testing with Postman, and Playwright/Selenium automation on real web apps.",
+      "tags": ["Manual QA", "Playwright", "Postman", "SQL", "Jira"],
+      "outcomes": [
+        "Write production test plans, test cases, and clear bug reports",
+        "Automate end-to-end browser flows and API regression suites",
+        "Test live Web Solutions client applications in staging",
+        "Earn QR-verified QA Engineer training certificate"
+      ],
+      "syllabus": [
+        { "week": "Weeks 1–3", "title": "STLC, Test Case Design & Defect Tracking", "topics": "Equivalence partitioning, boundary testing, Jira workflows." },
+        { "week": "Weeks 4–5", "title": "API Testing with Postman & SQL Validation", "topics": "HTTP status codes, auth headers, assertions, DB verification." },
+        { "week": "Weeks 6–8", "title": "Browser Test Automation with Playwright", "topics": "Locators, fixtures, POM architecture, CI test runs." },
+        { "week": "Weeks 9–10", "title": "Live Web App QA Audit & Certification", "topics": "Full regression pass, performance checks, final sign-off." }
+      ]
+    }
+  ],
+  "comparisonPlans": [
+    {
+      "id": "plan-foundation",
+      "name": "Foundation Track",
+      "price": "₹4,999",
+      "audience": "College freshers & first-time coders",
+      "featured": false,
+      "features": [
+        "8-Week Live C & C++ or Python Track",
+        "Downloadable PDF Coding Book",
+        "1 Guided Capstone Project",
+        "QR-Verifiable Completion Certificate",
+        "Client Portal Micro-Lesson Tracking"
+      ]
+    },
+    {
+      "id": "plan-pro",
+      "name": "Live Project Pro Track",
+      "price": "₹11,999",
+      "audience": "Job seekers targeting Full-Stack roles",
+      "featured": true,
+      "features": [
+        "12-Week Live React, Node.js & SQL Track",
+        "2 Production-Deployed Portfolio Projects",
+        "Server-Side Auth, RBAC & Technical SEO Labs",
+        "Weekly 1-on-1 Code Reviews",
+        "QR-Verified Certificate + Resume Review"
+      ]
+    },
+    {
+      "id": "plan-qa",
+      "name": "QA & Internship Accelerator",
+      "price": "₹7,499",
+      "audience": "Aspiring QA Engineers & SDETs",
+      "featured": false,
+      "features": [
+        "10-Week Manual + Playwright Automation",
+        "Live Staging Web App Testing Experience",
+        "Postman API & SQL Validation Labs",
+        "Jira Bug Lifecycle & Test Planning",
+        "QR-Verifiable QA Certificate"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "coreSolutions": [
+    {
+      "id": "sol-websites",
+      "icon": "Globe",
+      "title": "Business Websites",
+      "desc": "Fast, mobile-first, SEO-structured websites crafted to convert visitors into qualified leads with semantic HTML and crisp UI.",
+      "highlights": ["Core Web Vitals Ready", "Technical SEO & Schema", "Lead-Gen Funnels"],
+      "targetPath": "/services"
+    },
+    {
+      "id": "sol-billing",
+      "icon": "Receipt",
+      "title": "Custom Billing & Software",
+      "desc": "Tailored GST invoicing, inventory control, and role-based web portals built around your exact daily operations.",
+      "highlights": ["GST & PDF Invoicing", "Real-Time Inventory", "RBAC Admin Dashboards"],
+      "targetPath": "/services"
+    },
+    {
+      "id": "sol-training",
+      "icon": "GraduationCap",
+      "title": "Live Project IT Training",
+      "desc": "Mentor-led live coding tracks in C/C++, Full-Stack React, Python, and QA with real project deployments and QR-verified certificates.",
+      "highlights": ["8-12 Week Live Cohorts", "Real Client Capstones", "QR-Verified Certificates"],
+      "targetPath": "/courses"
+    }
+  ],
+  "processSteps": [
+    { "step": "01", "title": "Discovery & Scope", "desc": "We audit your workflow, target users, and SEO goals to produce a clear milestone blueprint." },
+    { "step": "02", "title": "UX & Architecture", "desc": "Interactive wireframes, database schema design, and clean API contracts approved before coding." },
+    { "step": "03", "title": "Agile Build & QA", "desc": "Weekly staging demos, automated testing, responsive verification, and security checks." },
+    { "step": "04", "title": "Launch & Support", "desc": "Zero-downtime deployment, search console indexing, staff onboarding, and ongoing care." }
+  ]
+}

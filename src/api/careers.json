@@ -1,0 +1,92 @@
+{
+  "departments": ["All", "Engineering", "Quality Assurance", "Training & Mentorship", "Design"],
+  "types": ["All", "Full-Time", "Internship", "Part-Time"],
+  "modes": ["All", "Remote", "Hybrid", "On-Site"],
+  "jobs": [
+    {
+      "id": "job-qa-intern",
+      "title": "Software Testing Intern",
+      "department": "Quality Assurance",
+      "type": "Internship",
+      "mode": "Remote",
+      "location": "Remote (India)",
+      "duration": "3 Months · Unpaid Internship",
+      "posted": "Posted 2 days ago",
+      "summary": "Test live web applications and custom billing workflows, write structured test cases, log clear bug reports, and support pre-release regression passes.",
+      "skills": ["Manual Testing", "Test Cases", "Bug Reporting", "Postman", "Jira"],
+      "responsibilities": [
+        "Execute functional, UI, and responsive test suites on staging builds",
+        "Document reproducible bug reports with clear steps and screenshots",
+        "Verify API responses and edge cases before production release"
+      ]
+    },
+    {
+      "id": "job-react-dev",
+      "title": "Frontend Developer (React.js)",
+      "department": "Engineering",
+      "type": "Full-Time",
+      "mode": "Hybrid",
+      "location": "Nagpur, Maharashtra",
+      "duration": "Full-Time",
+      "posted": "Posted 4 days ago",
+      "summary": "Build fast, accessible, SEO-friendly business websites and client portals using React.js, Tailwind CSS, and modern REST APIs.",
+      "skills": ["React.js", "Tailwind CSS", "JavaScript", "REST API", "Technical SEO"],
+      "responsibilities": [
+        "Convert wireframes into responsive, reusable JSX components",
+        "Integrate frontend views cleanly with backend JSON/REST endpoints",
+        "Optimize Core Web Vitals, semantic HTML, and accessibility"
+      ]
+    },
+    {
+      "id": "job-cpp-mentor",
+      "title": "C & C++ Live Cohort Mentor",
+      "department": "Training & Mentorship",
+      "type": "Part-Time",
+      "mode": "Remote",
+      "location": "Remote (India)",
+      "duration": "Part-Time · Evenings (IST)",
+      "posted": "Posted 1 week ago",
+      "summary": "Teach live online C and C++ programming sessions, review student capstone projects, and guide beginners through debugging and STL fundamentals.",
+      "skills": ["C", "C++17", "OOP", "STL", "Debugging"],
+      "responsibilities": [
+        "Lead interactive 60-minute live coding sessions via Google Meet",
+        "Review student assignments and provide practical code feedback",
+        "Support cohort learners during capstone billing-app reviews"
+      ]
+    },
+    {
+      "id": "job-node-backend",
+      "title": "Backend Engineer (Node.js & SQL)",
+      "department": "Engineering",
+      "type": "Full-Time",
+      "mode": "Remote",
+      "location": "Remote (India)",
+      "duration": "Full-Time",
+      "posted": "Posted 1 week ago",
+      "summary": "Design secure REST APIs, database schemas, and server-side JWT/RBAC authentication for our LMS and custom GST billing platforms.",
+      "skills": ["Node.js", "Express", "MySQL", "JWT / RBAC", "Docker"],
+      "responsibilities": [
+        "Build parameterized SQL queries and clean Express API routes",
+        "Implement HttpOnly cookie auth, role middleware, and audit logs",
+        "Collaborate with QA on automated API regression testing"
+      ]
+    },
+    {
+      "id": "job-uiux-intern",
+      "title": "UI/UX & Web Design Intern",
+      "department": "Design",
+      "type": "Internship",
+      "mode": "Hybrid",
+      "location": "Nagpur, Maharashtra",
+      "duration": "3 Months Internship",
+      "posted": "Posted 5 days ago",
+      "summary": "Craft clean landing pages, course brochure layouts, and mobile-first dashboard designs that align with Tailwind CSS utility patterns.",
+      "skills": ["Figma", "Responsive Design", "Tailwind UI", "Typography", "Accessibility"],
+      "responsibilities": [
+        "Create high-contrast wireframes and component libraries in Figma",
+        "Design printable PDF course brochures and certificate templates",
+        "Collaborate with frontend developers during UI polish reviews"
+      ]
+    }
+  ]
+}

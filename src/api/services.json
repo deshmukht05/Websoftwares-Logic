@@ -1,0 +1,41 @@
+[
+  {
+    "id": "svc-business-websites",
+    "icon": "Globe",
+    "title": "Business Websites & SEO",
+    "priceNote": "Starting at ₹14,999",
+    "desc": "Modern, responsive websites built with semantic HTML, fast page speeds, and lead-generation funnels that rank on Google.",
+    "deliverables": [
+      "Custom responsive React / Tailwind frontend",
+      "On-page technical SEO, meta tags & JSON-LD schema",
+      "Lead capture forms, email routing & analytics",
+      "30 days post-launch maintenance & speed tuning"
+    ]
+  },
+  {
+    "id": "svc-custom-billing",
+    "icon": "Receipt",
+    "title": "Custom Billing & ERP Software",
+    "priceNote": "Starting at ₹29,999",
+    "desc": "Streamline invoicing, GST compliance, stock levels, and multi-role staff access with bespoke cloud or local billing software.",
+    "deliverables": [
+      "GST-compliant PDF invoice generator & barcode support",
+      "Real-time inventory alerts & customer ledger tracking",
+      "Role-based staff permissions (Owner, Cashier, Accountant)",
+      "Automated daily backups & Excel/CSV export"
+    ]
+  },
+  {
+    "id": "svc-webapps-qa",
+    "icon": "Cpu",
+    "title": "Custom Web Apps & QA Testing",
+    "priceNote": "Custom Milestone Quote",
+    "desc": "End-to-end SaaS portals, internal dashboards, and automated Playwright/API quality assurance for growing startups.",
+    "deliverables": [
+      "Full-stack React, Node.js/Python & SQL architecture",
+      "Secure REST APIs, authentication & client portals",
+      "Automated regression test suite & performance audit",
+      "Documentation & team handover training"
+    ]
+  }
+]

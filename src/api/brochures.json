@@ -1,0 +1,64 @@
+{
+  "services": {
+    "title": "Web Solutions — Services Brochure (2026–27)",
+    "subtitle": "Business Websites, Custom GST Billing Software & QA Engineering",
+    "sections": [
+      {
+        "heading": "1. Business Websites & Technical SEO",
+        "bullets": [
+          "Responsive React & Tailwind frontends tuned for mobile Core Web Vitals",
+          "Semantic HTML5, canonical URLs, Open Graph tags & JSON-LD schema",
+          "Lead-capture funnels, inquiry routing & post-launch support"
+        ]
+      },
+      {
+        "heading": "2. Custom Billing & ERP Software",
+        "bullets": [
+          "GST-compliant invoice generation & barcode inventory tracking",
+          "Role-based staff access (Owner, Cashier, Accountant)",
+          "Automated backups, ledger tracking & Excel/CSV exports"
+        ]
+      },
+      {
+        "heading": "3. Full-Stack Web Apps & QA Testing",
+        "bullets": [
+          "React, Node.js/FastAPI & MySQL/PostgreSQL architectures",
+          "Server-side authentication with HttpOnly JWT cookies & RBAC",
+          "Playwright browser automation & Postman API regression testing"
+        ]
+      }
+    ],
+    "footer": "Contact: hello@websolutions.edu.in · Nagpur, Maharashtra, India"
+  },
+  "courses": {
+    "title": "Web Solutions — Coding Courses Brochure (2026–27)",
+    "subtitle": "Live Project IT Training with QR-Verifiable Certificates",
+    "sections": [
+      {
+        "heading": "C & C++ Programming Foundations (8 Weeks · ₹4,999)",
+        "bullets": [
+          "Pointers, memory management, OOP & STL",
+          "Capstone CLI Billing & Inventory application",
+          "QR-verifiable certificate + PDF coding handbook"
+        ]
+      },
+      {
+        "heading": "Full-Stack React, Node.js & SQL Live Track (12 Weeks · ₹11,999)",
+        "bullets": [
+          "React.js, Tailwind CSS, Express REST APIs & MySQL",
+          "Server-side JWT auth, RBAC & Technical SEO labs",
+          "Production cloud deployment + mock technical interviews"
+        ]
+      },
+      {
+        "heading": "Python Automation & QA Bootcamp Tracks (8–10 Weeks)",
+        "bullets": [
+          "Python scripting, FastAPI & automated reporting pipelines",
+          "Manual QA, Postman API testing & Playwright automation",
+          "Live staging testing + QR-verifiable completion certificate"
+        ]
+      }
+    ],
+    "footer": "Book a free live demo at websolutions.edu.in/contact · hello@websolutions.edu.in"
+  }
+}

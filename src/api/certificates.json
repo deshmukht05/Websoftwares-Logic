@@ -1,0 +1,35 @@
+{
+  "WS-2026-CPP-1042": {
+    "ref": "WS-2026-CPP-1042",
+    "studentName": "Aarav Deshmukh",
+    "course": "C & C++ Programming Foundations (8-Week Live Track)",
+    "issueDate": "15 Dec 2026",
+    "grade": "A+ (Distinction — 96%)",
+    "project": "CLI Retail Billing & File Storage Engine",
+    "instructor": "Tushar Deshmukh, Lead Software Engineer",
+    "status": "Verified & Active",
+    "hash": "sha256:9f84c2e1...4b7a20d8"
+  },
+  "WS-2026-FS-2088": {
+    "ref": "WS-2026-FS-2088",
+    "studentName": "Sneha Joshi",
+    "course": "Full-Stack React, Node.js & SQL Live Track",
+    "issueDate": "20 Nov 2026",
+    "grade": "A+ (94%)",
+    "project": "Multi-Tenant Expense & Invoice Dashboard",
+    "instructor": "Tushar Deshmukh, Lead Software Engineer",
+    "status": "Verified & Active",
+    "hash": "sha256:3d19a7b4...8e21f90c"
+  },
+  "WS-2026-PY-3019": {
+    "ref": "WS-2026-PY-3019",
+    "studentName": "Rohan Patil",
+    "course": "Python Programming & Automation Engineering",
+    "issueDate": "05 Dec 2026",
+    "grade": "A (91%)",
+    "project": "Automated Invoice Parser & FastAPI Service",
+    "instructor": "Tushar Deshmukh, Lead Software Engineer",
+    "status": "Verified & Active",
+    "hash": "sha256:7a61e0c5...1c93d44e"
+  }
+}

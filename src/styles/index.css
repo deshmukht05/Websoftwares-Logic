@@ -1,0 +1,86 @@
+@import url("https://db.onlinewebfonts.com/c/7b2f5f338a51366d6dacac3652cd3403?family=Bodoni+Seventytwo+ITC+Bold+Italic");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Bodoni Seventytwo ITC Bold Italic", Georgia, serif;
+
+  /* Primary: #CE4F2F */
+  --color-brand: #ce4f2f;
+  --color-brand-dark: #a93c21;
+  --color-brand-light: #f28366;
+  --color-brand-soft: #fdf4f1;
+  --color-brand-border: #f2d1c6;
+
+  /* Secondary: Black */
+  --color-secondary: #0a0a0c;
+  --color-secondary-dark: #1f1f24;
+  --color-secondary-soft: #f4f4f6;
+  --color-secondary-border: #d8d8df;
+
+  /* Third: #8E1523 */
+  --color-highlight: #8e1523;
+  --color-highlight-light: #e05263;
+
+  /* Base Neutrals */
+  --color-obsidian: #0a0a0c;
+  --color-charcoal: #141418;
+}
+
+.ws-hero-bg {
+  background-color: #0a0a0c;
+  background-image:
+    radial-gradient(circle at 84% 20%, rgba(142, 21, 35, 0.62) 0%, transparent 50%),
+    radial-gradient(circle at 12% 88%, rgba(142, 21, 35, 0.38) 0%, transparent 46%),
+    linear-gradient(135deg, #0a0a0c 0%, #19070b 54%, #3c0a13 100%);
+}
+
+@keyframes wsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wsMarqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes wsMarqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.ws-animate-fade {
+  animation: wsFadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ws-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: wsMarqueeLeft 34s linear infinite;
+}
+
+.ws-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: wsMarqueeRight 38s linear infinite;
+}
+
+.ws-marquee-track:hover .ws-marquee-left,
+.ws-marquee-track:hover .ws-marquee-right {
+  animation-play-state: paused;
+}
