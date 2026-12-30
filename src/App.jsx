@@ -11,6 +11,7 @@ import BrochureModal from './components/common/BrochureModal';
 import Toast from './components/common/Toast';
 
 import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import CoursesPage from './pages/CoursesPage';
 import CourseDetailsPage from './pages/CourseDetailsPage';
@@ -21,17 +22,25 @@ import ContactPage from './pages/ContactPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ClientPortalPage from './pages/ClientPortalPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 
 function AppShell() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [modalConfig, setModalConfig] = useState(null);
   const [toast, setToast] = useState(null);
 
   useSEO(pathname);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+    if (hash) {
+      const target = document.getElementById(hash.replace('#', ''));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  }, [pathname, hash]);
 
   const showToast = useCallback((message, tone = 'success') => {
     setToast({ message, tone });
@@ -47,28 +56,32 @@ function AppShell() {
     <div className="min-h-screen flex flex-col bg-neutral-50 text-obsidian font-sans antialiased">
       <Navbar />
 
-      <main className="flex-1">
-        <Routes>
-          <Route path="/" element={<HomePage openModal={openModal} />} />
-          <Route path="/services" element={<ServicesPage openModal={openModal} />} />
-          <Route path="/courses" element={<CoursesPage openModal={openModal} />} />
-          <Route path="/courses/:slug" element={<CourseDetailsPage openModal={openModal} />} />
-          <Route path="/projects" element={<ProjectsPage openModal={openModal} />} />
-          <Route path="/verify.html" element={<VerifyCertificatePage showToast={showToast} />} />
-          <Route path="/careers" element={<CareersPage showToast={showToast} />} />
-          <Route path="/contact" element={<ContactPage showToast={showToast} />} />
-          <Route path="/login" element={<LoginPage showToast={showToast} />} />
-          <Route path="/register" element={<RegisterPage showToast={showToast} />} />
-          <Route
-            path="/portal"
-            element={
-              <ProtectedRoute>
-                <ClientPortalPage openModal={openModal} showToast={showToast} />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="*" element={<HomePage openModal={openModal} />} />
-        </Routes>
+      <main className="flex-1 overflow-x-clip">
+        <div key={pathname} className="ws-page-enter">
+          <Routes>
+            <Route path="/" element={<HomePage openModal={openModal} />} />
+            <Route path="/about" element={<AboutPage openModal={openModal} />} />
+            <Route path="/services" element={<ServicesPage openModal={openModal} />} />
+            <Route path="/courses" element={<CoursesPage openModal={openModal} />} />
+            <Route path="/courses/:slug" element={<CourseDetailsPage openModal={openModal} />} />
+            <Route path="/projects" element={<ProjectsPage openModal={openModal} />} />
+            <Route path="/verify.html" element={<VerifyCertificatePage showToast={showToast} />} />
+            <Route path="/careers" element={<CareersPage showToast={showToast} />} />
+            <Route path="/contact" element={<ContactPage showToast={showToast} />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/login" element={<LoginPage showToast={showToast} />} />
+            <Route path="/register" element={<RegisterPage showToast={showToast} />} />
+            <Route
+              path="/portal"
+              element={
+                <ProtectedRoute>
+                  <ClientPortalPage openModal={openModal} showToast={showToast} />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<HomePage openModal={openModal} />} />
+          </Routes>
+        </div>
       </main>
 
       <Footer />

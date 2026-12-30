@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Globe,
@@ -11,11 +11,15 @@ import {
   PlayCircle,
   Clock,
   Sparkles,
+  Plus,
+  X,
 } from 'lucide-react';
 import solutionsData from '../api/solutions.json';
-import projectsData from '../api/projects.json';
 import coursesData from '../api/courses.json';
+import faqsData from '../api/faqs.json';
 import CourseCard from '../components/common/CourseCard';
+import TiltCard3D from '../components/common/TiltCard3D';
+import ScrollReveal from '../components/common/ScrollReveal';
 import { useAuth } from '../context/AuthContext';
 
 const ICON_MAP = { Globe, Receipt, GraduationCap };
@@ -26,10 +30,73 @@ const HERO_TRUST_POINTS = [
   'QR-verified certificates',
 ];
 
+function FaqAccordionItem({ item, isOpen, onToggle }) {
+  return (
+    <div
+      className={`rounded-2xl border transition-colors duration-150 overflow-hidden ${
+        isOpen
+          ? 'bg-gradient-to-br from-[#2a0910] via-[#1a090d] to-[#110a0c] border-[#8E1523] shadow-lg shadow-[#8E1523]/20'
+          : 'bg-[#121216] border-white/10 hover:border-white/25'
+      }`}
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        className="w-full px-5 sm:px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+      >
+        <div className="flex items-start gap-3.5 min-w-0">
+          <span
+            className={`text-xs font-extrabold tracking-wider mt-1 shrink-0 transition-colors duration-150 ${
+              isOpen ? 'text-brand-light' : 'text-brand'
+            }`}
+          >
+            {item.number}
+          </span>
+          <span className="text-sm sm:text-base font-bold text-white leading-snug">
+            {item.question}
+          </span>
+        </div>
+
+        <span
+          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors duration-150 ${
+            isOpen
+              ? 'bg-brand text-white shadow-sm shadow-brand/40'
+              : 'bg-transparent border border-white/20 text-neutral-300 hover:border-brand-light hover:text-white'
+          }`}
+        >
+          {isOpen ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+        </span>
+      </button>
+
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-150 ease-out ${
+          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-5 sm:px-6 pb-5 pl-12 sm:pl-[3.65rem] space-y-2.5 text-sm text-neutral-300 leading-relaxed">
+            {item.answers.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function HomePage({ openModal }) {
   const { isAuthenticated } = useAuth();
-  const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 2);
+  const [openFaqId, setOpenFaqId] = useState(null);
   const heroTracks = coursesData.tracks.slice(0, 3);
+
+  const leftFaqs = faqsData.slice(0, Math.ceil(faqsData.length / 2));
+  const rightFaqs = faqsData.slice(Math.ceil(faqsData.length / 2));
+
+  const toggleFaq = (id) => {
+    setOpenFaqId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <div className="ws-animate-fade">
@@ -94,85 +161,91 @@ export default function HomePage({ openModal }) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-white text-obsidian border border-white/15 p-4 sm:p-5 space-y-3 shadow-2xl shadow-black/40">
-                <div className="flex items-center justify-between px-2 pt-1">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
-                      Upcoming Cohorts
-                    </p>
-                    <h2 className="text-sm font-bold text-obsidian mt-0.5">
-                      Featured Live Tracks
-                    </h2>
-                  </div>
-                  <Link
-                    to="/courses"
-                    className="text-xs font-semibold text-brand hover:text-brand-dark inline-flex items-center gap-0.5"
-                  >
-                    <span>See all</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-
-                <div className="space-y-2.5">
-                  {heroTracks.map((track) => (
+              <TiltCard3D
+                maxTilt={10}
+                popIn
+                className="rounded-3xl bg-white text-obsidian border border-white/20 p-4 sm:p-5"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between px-2 pt-1">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
+                        Upcoming Cohorts
+                      </p>
+                      <h2 className="text-sm font-bold text-obsidian mt-0.5">
+                        Featured Live Tracks
+                      </h2>
+                    </div>
                     <Link
-                      key={track.id}
-                      to={`/courses/${track.slug}`}
-                      className="group block rounded-2xl bg-brand-soft/60 border border-brand-border/80 hover:border-brand p-4 transition-all hover:shadow-xs"
+                      to="/courses"
+                      className="text-xs font-semibold text-brand hover:text-brand-dark inline-flex items-center gap-0.5"
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <span className="inline-block text-[11px] font-semibold text-secondary-dark bg-secondary-soft px-2 py-0.5 rounded-md">
-                            {track.level}
-                          </span>
-                          <h3 className="mt-2 text-sm font-bold text-obsidian group-hover:text-brand transition-colors truncate">
-                            {track.title}
-                          </h3>
-                          <div className="mt-1.5 flex items-center gap-3 text-xs text-neutral-500">
-                            <span className="inline-flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5" />
-                              {track.duration}
+                      <span>See all</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {heroTracks.map((track) => (
+                      <Link
+                        key={track.id}
+                        to={`/courses/${track.slug}`}
+                        className="group block rounded-2xl bg-brand-soft/60 border border-brand-border/80 hover:border-brand p-4 transition-all hover:shadow-sm"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <span className="inline-block text-[11px] font-semibold text-secondary-dark bg-secondary-soft px-2 py-0.5 rounded-md">
+                              {track.level}
                             </span>
-                            <span>•</span>
-                            <span className="font-semibold text-obsidian">{track.price}</span>
+                            <h3 className="mt-2 text-sm font-bold text-obsidian group-hover:text-brand transition-colors truncate">
+                              {track.title}
+                            </h3>
+                            <div className="mt-1.5 flex items-center gap-3 text-xs text-neutral-500">
+                              <span className="inline-flex items-center gap-1">
+                                <Clock className="w-3.5 h-3.5" />
+                                {track.duration}
+                              </span>
+                              <span>•</span>
+                              <span className="font-semibold text-obsidian">{track.price}</span>
+                            </div>
+                          </div>
+                          <div className="w-8 h-8 rounded-full bg-white border border-brand-border group-hover:bg-brand group-hover:border-brand group-hover:text-white text-neutral-600 flex items-center justify-center shrink-0 transition-colors">
+                            <ArrowRight className="w-4 h-4" />
                           </div>
                         </div>
-                        <div className="w-8 h-8 rounded-full bg-white border border-brand-border group-hover:bg-brand group-hover:border-brand group-hover:text-white text-neutral-600 flex items-center justify-center shrink-0 transition-colors">
-                          <ArrowRight className="w-4 h-4" />
-                        </div>
+                      </Link>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 pt-1">
+                    <Link
+                      to="/verify.html"
+                      className="rounded-2xl bg-secondary-soft border border-secondary-border hover:border-obsidian p-3.5 flex items-center gap-2.5 transition-colors"
+                    >
+                      <div className="w-8 h-8 rounded-xl bg-white text-obsidian flex items-center justify-center shrink-0">
+                        <ShieldCheck className="w-4 h-4" />
+                      </div>
+                      <div className="leading-tight min-w-0">
+                        <p className="text-xs font-bold text-obsidian">Verify Cert</p>
+                        <p className="text-[11px] text-neutral-500 truncate">QR Registry</p>
                       </div>
                     </Link>
-                  ))}
-                </div>
 
-                <div className="grid grid-cols-2 gap-2.5 pt-1">
-                  <Link
-                    to="/verify.html"
-                    className="rounded-2xl bg-secondary-soft border border-secondary-border hover:border-obsidian p-3.5 flex items-center gap-2.5 transition-colors"
-                  >
-                    <div className="w-8 h-8 rounded-xl bg-white text-obsidian flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-4 h-4" />
-                    </div>
-                    <div className="leading-tight min-w-0">
-                      <p className="text-xs font-bold text-obsidian">Verify Cert</p>
-                      <p className="text-[11px] text-neutral-500 truncate">QR Registry</p>
-                    </div>
-                  </Link>
-
-                  <Link
-                    to={isAuthenticated ? '/portal' : '/login'}
-                    className="rounded-2xl bg-obsidian hover:bg-brand text-white p-3.5 flex items-center justify-between transition-colors"
-                  >
-                    <div className="leading-tight min-w-0">
-                      <p className="text-xs font-bold">
-                        {isAuthenticated ? 'Client Portal' : 'Portal Login'}
-                      </p>
-                      <p className="text-[11px] text-neutral-300 truncate">Track progress</p>
-                    </div>
-                    <ArrowUpRight className="w-4 h-4 text-brand-light shrink-0" />
-                  </Link>
+                    <Link
+                      to={isAuthenticated ? '/portal' : '/login'}
+                      className="rounded-2xl bg-obsidian hover:bg-brand text-white p-3.5 flex items-center justify-between transition-colors"
+                    >
+                      <div className="leading-tight min-w-0">
+                        <p className="text-xs font-bold">
+                          {isAuthenticated ? 'Client Portal' : 'Portal Login'}
+                        </p>
+                        <p className="text-[11px] text-neutral-300 truncate">Track progress</p>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-brand-light shrink-0" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </TiltCard3D>
             </div>
           </div>
         </div>
@@ -181,7 +254,7 @@ export default function HomePage({ openModal }) {
       {/* Core Solutions — High-Contrast Light Surface */}
       <section className="bg-neutral-100 border-b border-neutral-200/90 py-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-block px-3 py-1 rounded-full bg-brand-soft border border-brand-border text-xs font-bold uppercase tracking-wider text-brand-dark">
               Core Solutions
             </span>
@@ -189,138 +262,61 @@ export default function HomePage({ openModal }) {
               Three Pillars Built for{' '}
               <span className="font-display text-highlight">Growth &amp; Career Readiness</span>
             </h2>
-          </div>
+          </ScrollReveal>
 
           <div className="grid md:grid-cols-3 gap-7">
             {solutionsData.coreSolutions.map((sol, idx) => {
               const Icon = ICON_MAP[sol.icon] || Globe;
               return (
-                <article
-                  key={sol.id}
-                  className="group bg-white rounded-2xl border border-neutral-300/90 border-t-4 border-t-brand p-7 shadow-md shadow-black/[0.06] hover:shadow-xl hover:shadow-black/10 hover:border-brand hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-obsidian group-hover:bg-brand text-white flex items-center justify-center shadow-sm transition-colors">
-                        <Icon className="w-6 h-6" />
+                <ScrollReveal key={sol.id} delay={idx * 110} className="h-full">
+                  <article className="group h-full bg-white rounded-2xl border border-neutral-300/90 border-t-4 border-t-brand p-7 shadow-md shadow-black/[0.06] hover:shadow-xl hover:shadow-black/10 hover:border-brand hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-6">
+                        <div className="w-12 h-12 rounded-xl bg-obsidian group-hover:bg-brand text-white flex items-center justify-center shadow-sm transition-colors">
+                          <Icon className="w-6 h-6" />
+                        </div>
+                        <span className="text-xs font-extrabold tracking-widest text-neutral-400 group-hover:text-brand transition-colors">
+                          0{idx + 1}
+                        </span>
                       </div>
-                      <span className="text-xs font-extrabold tracking-widest text-neutral-400 group-hover:text-brand transition-colors">
-                        0{idx + 1}
-                      </span>
+
+                      <h3 className="text-xl font-extrabold text-obsidian">{sol.title}</h3>
+                      <p className="mt-2.5 text-sm text-neutral-700 leading-relaxed">{sol.desc}</p>
+
+                      <ul className="mt-5 space-y-2.5 bg-neutral-50 rounded-xl p-3.5 border border-neutral-200">
+                        {sol.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-2.5 text-xs font-semibold text-obsidian"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <h3 className="text-xl font-extrabold text-obsidian">{sol.title}</h3>
-                    <p className="mt-2.5 text-sm text-neutral-700 leading-relaxed">{sol.desc}</p>
-
-                    <ul className="mt-5 space-y-2.5 bg-neutral-50 rounded-xl p-3.5 border border-neutral-200">
-                      {sol.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-center gap-2.5 text-xs font-semibold text-obsidian"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-7 pt-5 border-t border-neutral-200">
-                    <Link
-                      to={sol.targetPath}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-obsidian hover:bg-brand text-white font-semibold text-sm shadow-xs transition-colors"
-                    >
-                      <span>Learn More</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                    </Link>
-                  </div>
-                </article>
+                    <div className="mt-7 pt-5 border-t border-neutral-200">
+                      <Link
+                        to={sol.targetPath}
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-obsidian hover:bg-brand text-white font-semibold text-sm shadow-xs transition-colors"
+                      >
+                        <span>Learn More</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                      </Link>
+                    </div>
+                  </article>
+                </ScrollReveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Featured Work — High-Contrast Cards */}
+      {/* Popular Live Coding Tracks */}
       <section className="bg-white border-b border-neutral-200 py-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-brand-soft border border-brand-border text-xs font-bold uppercase tracking-wider text-brand-dark">
-                Featured Work
-              </span>
-              <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-obsidian">
-                Live Projects{' '}
-                <span className="font-display text-highlight">Engineered &amp; Shipped</span>
-              </h2>
-            </div>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-brand-dark"
-            >
-              <span>View All Projects</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="grid lg:grid-cols-2 gap-7">
-            {featuredProjects.map((proj) => (
-              <article
-                key={proj.id}
-                className="group rounded-2xl border border-neutral-300/90 overflow-hidden bg-white shadow-md shadow-black/[0.06] hover:shadow-xl hover:shadow-black/10 hover:border-brand hover:-translate-y-1 transition-all duration-300 flex flex-col"
-              >
-                <div className={`p-6 bg-gradient-to-r ${proj.gradient} text-white`}>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/15">
-                      {proj.liveStatus}
-                    </span>
-                    <span className="text-xs text-white/85 font-medium">{proj.metrics}</span>
-                  </div>
-                  <h3 className="mt-4 text-xl font-extrabold leading-snug">{proj.title}</h3>
-                  <p className="mt-1 text-xs text-white/80">{proj.client}</p>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between bg-white">
-                  <div>
-                    <p className="text-sm text-neutral-700 leading-relaxed">{proj.summary}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {proj.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-soft text-obsidian border border-brand-border"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
-                    <Link
-                      to="/projects"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-obsidian hover:bg-brand text-white text-xs font-semibold transition-colors"
-                    >
-                      <span>View All Projects</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openModal({ type: 'quote', subject: `Similar to ${proj.title}` })
-                      }
-                      className="px-3.5 py-2 rounded-xl border border-neutral-400 hover:border-obsidian hover:bg-neutral-100 text-xs font-semibold text-obsidian transition-colors cursor-pointer"
-                    >
-                      Request Similar Build
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Popular Live Coding Tracks — Distinct Light Canvas */}
-      <section className="bg-neutral-100 border-b border-neutral-200/90 py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <span className="inline-block px-3 py-1 rounded-full bg-brand-soft border border-brand-border text-xs font-bold uppercase tracking-wider text-brand-dark">
                 Career Accelerators
@@ -336,15 +332,62 @@ export default function HomePage({ openModal }) {
               <span>Compare All Courses</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </ScrollReveal>
+
           <div className="grid md:grid-cols-3 gap-7">
-            {coursesData.tracks.slice(0, 3).map((course) => (
-              <CourseCard
-                key={course.id}
-                course={course}
-                onBookDemo={(title) => openModal({ type: 'demo', subject: title })}
-              />
+            {coursesData.tracks.slice(0, 3).map((course, idx) => (
+              <ScrollReveal key={course.id} delay={idx * 110} className="h-full flex">
+                <CourseCard
+                  course={course}
+                  onBookDemo={(title) => openModal({ type: 'demo', subject: title })}
+                />
+              </ScrollReveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Accordion Section — Fast Toggle & Closed by Default */}
+      <section className="relative ws-hero-bg text-white border-t border-white/10 py-18 overflow-hidden">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-wider text-brand-light">
+              Frequently Asked Questions
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Got Questions?{' '}
+              <span className="font-display text-brand-light font-bold">We Have Answers</span>
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-neutral-300">
+              Everything you need to know about our live cohorts, fees, certificates, and custom
+              software services.
+            </p>
+          </ScrollReveal>
+
+          <div className="grid md:grid-cols-2 gap-4 items-start">
+            <div className="space-y-4">
+              {leftFaqs.map((item, idx) => (
+                <ScrollReveal key={item.id} delay={idx * 70}>
+                  <FaqAccordionItem
+                    item={item}
+                    isOpen={openFaqId === item.id}
+                    onToggle={() => toggleFaq(item.id)}
+                  />
+                </ScrollReveal>
+              ))}
+            </div>
+
+            <div className="space-y-4">
+              {rightFaqs.map((item, idx) => (
+                <ScrollReveal key={item.id} delay={idx * 70 + 80}>
+                  <FaqAccordionItem
+                    item={item}
+                    isOpen={openFaqId === item.id}
+                    onToggle={() => toggleFaq(item.id)}
+                  />
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>

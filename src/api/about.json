@@ -1,0 +1,74 @@
+{
+  "stats": [
+    { "value": "500+", "label": "Learners Mentored" },
+    { "value": "40+", "label": "Software Shipped" },
+    { "value": "100%", "label": "Live Code Reviews" },
+    { "value": "Nagpur", "label": "& Online Worldwide" }
+  ],
+  "story": [
+    {
+      "id": "mission",
+      "badge": "01 · MISSION",
+      "title": "Bridge the Gap Between Classrooms & Production",
+      "body": "Web Solutions started with a simple goal: teach engineering the way real software teams build it. Every cohort focuses on writing clean, testable, production-ready code rather than memorizing slides."
+    },
+    {
+      "id": "studio",
+      "badge": "02 · SOFTWARE STUDIO",
+      "title": "Real Business Software Built in Nagpur",
+      "body": "Alongside live IT training, our engineering desk designs SEO-structured business websites, custom GST billing suites, and automated QA pipelines for growing local and regional enterprises."
+    }
+  ],
+  "values": [
+    {
+      "id": "val-craft",
+      "icon": "Code2",
+      "title": "Engineering First",
+      "desc": "We prioritize fundamentals—data structures, clean architecture, semantic HTML, and maintainable APIs."
+    },
+    {
+      "id": "val-mentor",
+      "icon": "Users",
+      "title": "Small Mentor-Led Batches",
+      "desc": "Every student gets direct debugging support, line-by-line code reviews, and real capstone feedback."
+    },
+    {
+      "id": "val-verify",
+      "icon": "ShieldCheck",
+      "title": "Verifiable Outcomes",
+      "desc": "Graduates earn QR-backed certificates linked to real deployed projects that employers can inspect."
+    },
+    {
+      "id": "val-speed",
+      "icon": "Rocket",
+      "title": "Transparent Delivery",
+      "desc": "Client builds follow milestone blueprints with weekly staging demos and clear handover documentation."
+    }
+  ],
+  "teamRoles": [
+    {
+      "id": "role-arch",
+      "role": "Founder & Lead Architect",
+      "focus": "Full-Stack Systems, C/C++ Curriculum & Client Architecture",
+      "bio": "Oversees engineering standards across live training cohorts and custom GST billing platforms."
+    },
+    {
+      "id": "role-train",
+      "role": "Head of Live Mentorship",
+      "focus": "Cohort Delivery, Capstone Reviews & Career Prep",
+      "bio": "Guides learners from core syntax to deployed portfolio applications and technical interview readiness."
+    },
+    {
+      "id": "role-qa",
+      "role": "QA & Automation Lead",
+      "focus": "Playwright, Postman API Testing & Release Quality",
+      "bio": "Leads software testing tracks and ensures every client web application ships cleanly."
+    },
+    {
+      "id": "role-ui",
+      "role": "Frontend & UI Systems Lead",
+      "focus": "React.js, Tailwind CSS & Technical SEO",
+      "bio": "Crafts accessible, fast-loading interfaces for business websites and the student portal."
+    }
+  ]
+}

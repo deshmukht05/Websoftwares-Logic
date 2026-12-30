@@ -21,6 +21,7 @@ import {
 import coursesData from '../api/courses.json';
 import CourseCard from '../components/common/CourseCard';
 import Breadcrumb from '../components/common/Breadcrumb';
+import ScrollReveal from '../components/common/ScrollReveal';
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
 
@@ -229,39 +230,41 @@ export default function CoursesPage({ openModal }) {
 
       {/* Technologies & Tools Marquee Strip WITH ICONS */}
       <section className="bg-white border-b border-neutral-200 py-10 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500 text-center">
-            Technologies and tools you&apos;ll learn here
-          </h2>
-        </div>
-
-        <div className="ws-marquee-track space-y-3 relative">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white to-transparent z-10" />
-
-          <div className="ws-marquee-left gap-3">
-            {[...TECH_ROW_WEB, ...TECH_ROW_WEB].map((tech, idx) => (
-              <TechPill key={`web-${tech.name}-${idx}`} tech={tech} variant="primary" />
-            ))}
+        <ScrollReveal>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500 text-center">
+              Technologies and tools you&apos;ll learn here
+            </h2>
           </div>
 
-          <div className="ws-marquee-right gap-3">
-            {[...TECH_ROW_QA_CORE, ...TECH_ROW_QA_CORE].map((tech, idx) => (
-              <TechPill key={`qa-${tech.name}-${idx}`} tech={tech} variant="secondary" />
-            ))}
-          </div>
-        </div>
+          <div className="ws-marquee-track space-y-3 relative">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white to-transparent z-10" />
 
-        <p className="mt-6 px-4 text-center text-[11px] text-neutral-400 max-w-3xl mx-auto">
-          Tool and framework names and logos are shown solely to indicate the technologies covered
-          in our curriculum and belong to their respective owners.
-        </p>
+            <div className="ws-marquee-left gap-3">
+              {[...TECH_ROW_WEB, ...TECH_ROW_WEB].map((tech, idx) => (
+                <TechPill key={`web-${tech.name}-${idx}`} tech={tech} variant="primary" />
+              ))}
+            </div>
+
+            <div className="ws-marquee-right gap-3">
+              {[...TECH_ROW_QA_CORE, ...TECH_ROW_QA_CORE].map((tech, idx) => (
+                <TechPill key={`qa-${tech.name}-${idx}`} tech={tech} variant="secondary" />
+              ))}
+            </div>
+          </div>
+
+          <p className="mt-6 px-4 text-center text-[11px] text-neutral-400 max-w-3xl mx-auto">
+            Tool and framework names and logos are shown solely to indicate the technologies covered
+            in our curriculum and belong to their respective owners.
+          </p>
+        </ScrollReveal>
       </section>
 
       {/* Course Catalog — High-Contrast Light Canvas */}
       <section className="bg-neutral-100 border-b border-neutral-200/90 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <ScrollReveal className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div className="flex flex-wrap gap-2">
               {coursesData.categories.map((cat) => (
                 <button
@@ -281,16 +284,21 @@ export default function CoursesPage({ openModal }) {
             <span className="text-xs font-semibold text-neutral-600">
               Showing <strong className="text-obsidian">{filteredTracks.length}</strong> live tracks
             </span>
-          </div>
+          </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-7">
-            {filteredTracks.map((course) => (
-              <CourseCard
+            {filteredTracks.map((course, idx) => (
+              <ScrollReveal
                 key={course.id}
-                course={course}
-                showOutcomes
-                onBookDemo={(title) => openModal({ type: 'demo', subject: title })}
-              />
+                delay={(idx % 2) * 110}
+                className="h-full flex"
+              >
+                <CourseCard
+                  course={course}
+                  showOutcomes
+                  onBookDemo={(title) => openModal({ type: 'demo', subject: title })}
+                />
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -299,76 +307,77 @@ export default function CoursesPage({ openModal }) {
       {/* Compare Learning Plans — High-Contrast Tier Cards */}
       <section id="compare" className="bg-white py-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-block px-3 py-1 rounded-full bg-brand-soft border border-brand-border text-xs font-bold uppercase tracking-wider text-brand-dark">
               Compare Learning Plans
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-obsidian">
               Choose the <span className="font-display text-highlight">Right Training Tier</span>
             </h2>
-          </div>
+          </ScrollReveal>
           <div className="grid md:grid-cols-3 gap-7 items-stretch">
-            {coursesData.comparisonPlans.map((plan) => (
-              <div
-                key={plan.id}
-                className={`rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 ${
-                  plan.featured
-                    ? 'bg-obsidian text-white border-2 border-brand shadow-2xl shadow-black/25 md:-translate-y-2'
-                    : 'bg-white text-obsidian border border-neutral-300/90 border-t-4 border-t-brand shadow-md shadow-black/[0.06] hover:shadow-xl hover:border-brand hover:-translate-y-1'
-                }`}
-              >
-                <div>
-                  {plan.featured && (
-                    <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-bold bg-brand text-white">
-                      Recommended
-                    </span>
-                  )}
-                  <h3 className="text-xl font-extrabold">{plan.name}</h3>
-                  <p
-                    className={`mt-1 text-xs font-medium ${
-                      plan.featured ? 'text-neutral-300' : 'text-neutral-600'
-                    }`}
-                  >
-                    {plan.audience}
-                  </p>
-                  <p className="mt-4 text-3xl font-extrabold">{plan.price}</p>
-                  <ul
-                    className={`mt-6 space-y-3 rounded-xl p-4 border ${
-                      plan.featured
-                        ? 'bg-white/5 border-white/10'
-                        : 'bg-neutral-50 border-neutral-200'
-                    }`}
-                  >
-                    {plan.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2.5 text-sm">
-                        <CheckCircle2
-                          className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            plan.featured ? 'text-brand-light' : 'text-brand'
-                          }`}
-                        />
-                        <span
-                          className={
-                            plan.featured ? 'text-neutral-100' : 'text-obsidian font-medium'
-                          }
-                        >
-                          {feat}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => openModal({ type: 'demo', subject: `${plan.name} Free Demo` })}
-                  className={`mt-8 w-full py-3 rounded-xl font-semibold text-sm shadow-xs transition-all cursor-pointer ${
+            {coursesData.comparisonPlans.map((plan, idx) => (
+              <ScrollReveal key={plan.id} delay={idx * 110} className="h-full">
+                <div
+                  className={`h-full rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 ${
                     plan.featured
-                      ? 'bg-brand hover:bg-brand-dark text-white font-bold'
-                      : 'bg-obsidian hover:bg-brand text-white'
+                      ? 'bg-obsidian text-white border-2 border-brand shadow-2xl shadow-black/25 md:-translate-y-2'
+                      : 'bg-white text-obsidian border border-neutral-300/90 border-t-4 border-t-brand shadow-md shadow-black/[0.06] hover:shadow-xl hover:border-brand hover:-translate-y-1'
                   }`}
                 >
-                  Register for Free Demo
-                </button>
-              </div>
+                  <div>
+                    {plan.featured && (
+                      <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-bold bg-brand text-white">
+                        Recommended
+                      </span>
+                    )}
+                    <h3 className="text-xl font-extrabold">{plan.name}</h3>
+                    <p
+                      className={`mt-1 text-xs font-medium ${
+                        plan.featured ? 'text-neutral-300' : 'text-neutral-600'
+                      }`}
+                    >
+                      {plan.audience}
+                    </p>
+                    <p className="mt-4 text-3xl font-extrabold">{plan.price}</p>
+                    <ul
+                      className={`mt-6 space-y-3 rounded-xl p-4 border ${
+                        plan.featured
+                          ? 'bg-white/5 border-white/10'
+                          : 'bg-neutral-50 border-neutral-200'
+                      }`}
+                    >
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5 text-sm">
+                          <CheckCircle2
+                            className={`w-4 h-4 shrink-0 mt-0.5 ${
+                              plan.featured ? 'text-brand-light' : 'text-brand'
+                            }`}
+                          />
+                          <span
+                            className={
+                              plan.featured ? 'text-neutral-100' : 'text-obsidian font-medium'
+                            }
+                          >
+                            {feat}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openModal({ type: 'demo', subject: `${plan.name} Free Demo` })}
+                    className={`mt-8 w-full py-3 rounded-xl font-semibold text-sm shadow-xs transition-all cursor-pointer ${
+                      plan.featured
+                        ? 'bg-brand hover:bg-brand-dark text-white font-bold'
+                        : 'bg-obsidian hover:bg-brand text-white'
+                    }`}
+                  >
+                    Register for Free Demo
+                  </button>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

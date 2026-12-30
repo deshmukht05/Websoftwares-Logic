@@ -27,6 +27,16 @@
   --color-charcoal: #141418;
 }
 
+/* Global Smooth Scrolling across all pages & anchors */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  overflow-x: hidden;
+}
+
 .ws-hero-bg {
   background-color: #0a0a0c;
   background-image:
@@ -35,14 +45,40 @@
     linear-gradient(135deg, #0a0a0c 0%, #19070b 54%, #3c0a13 100%);
 }
 
+@keyframes wsPageEnter {
+  0% {
+    opacity: 0.01;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes wsFadeUp {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    opacity: 0.01;
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes wsPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.86);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -64,8 +100,28 @@
   }
 }
 
+@keyframes wsFloat3D {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Smooth Route Transition Wrapper (prevents hard blink on navbar click) */
+.ws-page-enter {
+  animation: wsPageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
 .ws-animate-fade {
-  animation: wsFadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: wsFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ws-pop-in {
+  animation: wsPopIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .ws-marquee-left {
@@ -83,4 +139,75 @@
 .ws-marquee-track:hover .ws-marquee-left,
 .ws-marquee-track:hover .ws-marquee-right {
   animation-play-state: paused;
+}
+
+/* 3D Perspective Tilt + Ambient Float for Upcoming Cohorts Box */
+.ws-tilt-scene {
+  perspective: 1100px;
+}
+
+.ws-float-idle {
+  animation: wsFloat3D 5.5s ease-in-out infinite;
+}
+
+.ws-tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ws-tilt-pop {
+  transform: translateZ(26px);
+}
+
+/* Scroll-Reveal Animations */
+.ws-reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ws-reveal-up {
+  transform: translateY(30px) scale(0.985);
+}
+
+.ws-reveal-left {
+  transform: translateX(-28px);
+}
+
+.ws-reveal-right {
+  transform: translateX(28px);
+}
+
+.ws-reveal-scale {
+  transform: scale(0.94);
+}
+
+.ws-reveal.ws-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ws-page-enter,
+  .ws-animate-fade,
+  .ws-pop-in,
+  .ws-float-idle {
+    animation: none;
+  }
+
+  .ws-reveal,
+  .ws-reveal-up,
+  .ws-reveal-left,
+  .ws-reveal-right,
+  .ws-reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

@@ -1,30 +1,158 @@
 {
   "siteOrigin": "https://websolutions.edu.in",
   "navItems": [
-    { "id": "home", "label": "Home", "path": "/" },
-    { "id": "services", "label": "Services", "path": "/services" },
-    { "id": "courses", "label": "Courses", "path": "/courses" },
-    { "id": "verify", "label": "Verify", "path": "/verify.html" },
-    { "id": "careers", "label": "Careers", "path": "/careers" },
-    { "id": "contact", "label": "Contact", "path": "/contact" }
+    {
+      "id": "home",
+      "label": "Home",
+      "path": "/"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "path": "/about"
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "path": "/services"
+    },
+    {
+      "id": "courses",
+      "label": "Courses",
+      "path": "/courses"
+    },
+    {
+      "id": "verify",
+      "label": "Verify",
+      "path": "/verify.html"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "path": "/contact"
+    }
+  ],
+  "footerPopularCourses": [
+    {
+      "label": "C & C++ Foundations",
+      "path": "/courses/c-cpp-programming-foundations"
+    },
+    {
+      "label": "Full-Stack React & Node.js",
+      "path": "/courses/full-stack-react-node-sql"
+    },
+    {
+      "label": "Python & Automation",
+      "path": "/courses/python-programming-automation"
+    },
+    {
+      "label": "Software Testing & QA",
+      "path": "/courses/software-testing-qa-automation"
+    },
+    {
+      "label": "Web Development Tracks",
+      "path": "/courses?category=Web%20Development"
+    },
+    {
+      "label": "Core Programming",
+      "path": "/courses?category=Core%20Programming"
+    },
+    {
+      "label": "Compare Plans",
+      "path": "/courses#compare"
+    }
+  ],
+  "footerQuickLinks": [
+    [
+      {
+        "label": "About Us",
+        "path": "/about"
+      },
+      {
+        "label": "Services",
+        "path": "/services"
+      },
+      {
+        "label": "Careers",
+        "path": "/careers"
+      },
+      {
+        "label": "Verify Certificate",
+        "path": "/verify.html"
+      },
+      {
+        "label": "Contact Us",
+        "path": "/contact"
+      }
+    ],
+    [
+      {
+        "label": "Projects",
+        "path": "/projects"
+      },
+      {
+        "label": "Client Portal",
+        "path": "/portal"
+      },
+      {
+        "label": "Portal Login",
+        "path": "/login"
+      },
+      {
+        "label": "Create Account",
+        "path": "/register"
+      },
+      {
+        "label": "All Coding Courses",
+        "path": "/courses"
+      }
+    ]
   ],
   "footerColumns": [
     {
-      "title": "Core Solutions",
+      "title": "Popular Courses",
       "links": [
-        { "label": "Business Websites", "path": "/services" },
-        { "label": "Custom Billing & Software", "path": "/services" },
-        { "label": "Live Project IT Training", "path": "/courses" },
-        { "label": "Featured Work", "path": "/projects" }
+        {
+          "label": "C & C++ Foundations",
+          "path": "/courses/c-cpp-programming-foundations"
+        },
+        {
+          "label": "Full-Stack React & Node.js",
+          "path": "/courses/full-stack-react-node-sql"
+        },
+        {
+          "label": "Python & Automation",
+          "path": "/courses/python-programming-automation"
+        },
+        {
+          "label": "Software Testing & QA",
+          "path": "/courses/software-testing-qa-automation"
+        }
       ]
     },
     {
-      "title": "Explore & Verify",
+      "title": "Quick Links",
       "links": [
-        { "label": "All Coding Courses", "path": "/courses" },
-        { "label": "Verify Certificate (verify.html)", "path": "/verify.html" },
-        { "label": "Careers & Internships", "path": "/careers" },
-        { "label": "Client & Student Portal", "path": "/portal" }
+        {
+          "label": "About Us",
+          "path": "/about"
+        },
+        {
+          "label": "Services",
+          "path": "/services"
+        },
+        {
+          "label": "Careers",
+          "path": "/careers"
+        },
+        {
+          "label": "Verify Certificate",
+          "path": "/verify.html"
+        },
+        {
+          "label": "Client Portal",
+          "path": "/portal"
+        }
       ]
     }
   ],
@@ -33,6 +161,12 @@
       "title": "Web Solutions | Coding Courses, Business Websites & Custom Billing Software",
       "description": "Launch your tech career with live project IT training in C, C++, Full-Stack React & Python, or scale your business with custom websites and GST billing software.",
       "schemaType": "Organization",
+      "robots": "index, follow"
+    },
+    "/about": {
+      "title": "About Us | Web Solutions EdTech & Software Studio",
+      "description": "Meet the practicing engineers and mentors behind Web Solutions in Nagpur\u2014bridging live IT training with custom business software.",
+      "schemaType": "AboutPage",
       "robots": "index, follow"
     },
     "/services": {
@@ -88,6 +222,12 @@
       "description": "Protected portal for tracking enrolled coding course modules and micro-lessons.",
       "schemaType": "WebPage",
       "robots": "noindex, nofollow"
+    },
+    "/privacy-policy": {
+      "title": "Privacy Policy | Web Solutions EdTech & Software Studio",
+      "description": "Learn how Web Solutions collects, uses, protects, and retains your personal data across our live coding cohorts, forms, and software services.",
+      "schemaType": "WebPage",
+      "robots": "index, follow"
     }
   }
 }

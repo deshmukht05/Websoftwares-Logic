@@ -1,0 +1,56 @@
+[
+  {
+    "id": "faq-01",
+    "number": "01",
+    "question": "What is the course fee?",
+    "answers": [
+      "Fees depend on the track you choose: foundational programs like C & C++ start at ₹4,999, Python & Automation is ₹6,499, Software Testing & QA is ₹7,499, and our 12-week Full-Stack React, Node.js & SQL live track is ₹11,999.",
+      "Book a free live demo or message our Nagpur desk and we will share the current batch schedule and syllabus breakdown."
+    ]
+  },
+  {
+    "id": "faq-02",
+    "number": "02",
+    "question": "What does the fee include?",
+    "answers": [
+      "Every enrollment includes live mentor-led classes, hands-on capstone project builds, downloadable PDF coding handbooks, Client Portal progress tracking, and a QR-verifiable completion certificate.",
+      "Full-Stack and QA tracks also include code reviews, staging test labs, and resume feedback."
+    ]
+  },
+  {
+    "id": "faq-03",
+    "number": "03",
+    "question": "Can I pay in instalments?",
+    "answers": [
+      "Yes. For 8-to-12 week tracks, you can split your fee into two convenient milestone instalments—one at enrollment and the second midway through the cohort.",
+      "Reach out through our demo form to confirm the instalment plan for your batch."
+    ]
+  },
+  {
+    "id": "faq-04",
+    "number": "04",
+    "question": "Are classes live or recorded?",
+    "answers": [
+      "All cohorts are taught live online by practicing engineers so you can ask questions, debug code in real time, and get direct feedback during every session.",
+      "If you miss a class, session notes, code repositories, and mentor doubt-clearing slots are available in your Client Portal."
+    ]
+  },
+  {
+    "id": "faq-05",
+    "number": "05",
+    "question": "Will I get a verifiable certificate?",
+    "answers": [
+      "Yes. After completing your assignments and capstone project, you receive a unique Certificate ID and QR code listed in our public Verify Certificate registry.",
+      "Recruiters and colleges can verify your completion status, issue date, and capstone project in seconds."
+    ]
+  },
+  {
+    "id": "faq-06",
+    "number": "06",
+    "question": "Do you also build custom websites and billing software?",
+    "answers": [
+      "Yes. Alongside live IT training, our engineering studio builds SEO-ready business websites, custom GST billing and inventory suites, and automated QA pipelines for growing businesses.",
+      "You can request a free milestone quote anytime from our Services or Contact page."
+    ]
+  }
+]
