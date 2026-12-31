@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
-  Code2,
   ArrowRight,
   Lock,
   Unlock,
@@ -12,6 +11,7 @@ import {
 import navData from '../../api/navigation.json';
 import courseMegaMenu from '../../api/courseMegaMenu.json';
 import { useAuth } from '../../context/AuthContext';
+import logoImg from '../../assets/logo.png';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -46,20 +46,14 @@ export default function Navbar() {
           <Link
             to="/"
             onClick={closeImmediately}
-            className="flex items-center gap-2.5 group"
-            aria-label="Web Solutions Home"
+            className="flex items-center shrink-0"
+            aria-label="WebSolutions Logic Home"
           >
-            <div className="w-9 h-9 rounded-xl bg-obsidian text-white flex items-center justify-center shadow-xs group-hover:bg-brand transition-colors">
-              <Code2 className="w-5 h-5" />
-            </div>
-            <div className="leading-tight">
-              <span className="block text-[15px] font-bold tracking-tight text-obsidian">
-                Web Solutions
-              </span>
-              <span className="block text-[11px] font-medium text-neutral-500">
-                EdTech &amp; Software Studio
-              </span>
-            </div>
+            <img
+              src={logoImg}
+              alt="WebSolutions Logic"
+              className="h-10 sm:h-11 w-auto object-contain"
+            />
           </Link>
 
           <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">

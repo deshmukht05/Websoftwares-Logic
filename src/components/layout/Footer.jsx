@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Code2,
   Mail,
   MapPin,
   Clock,
@@ -10,6 +9,7 @@ import {
   Globe,
 } from 'lucide-react';
 import navData from '../../api/navigation.json';
+import logoWhiteImg from '../../assets/logo-white.png';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
   return (
@@ -69,18 +69,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand & Direct Contact */}
           <div className="lg:col-span-3 space-y-5">
-            <Link to="/" className="inline-flex items-center gap-2.5 text-white">
-              <span className="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center shrink-0">
-                <Code2 className="w-5 h-5" />
-              </span>
-              <div className="leading-tight">
-                <span className="block text-base font-extrabold tracking-tight">
-                  Web Solutions
-                </span>
-                <span className="block text-[11px] font-medium text-neutral-400">
-                  EdTech &amp; Software Studio
-                </span>
-              </div>
+            <Link to="/" className="inline-flex items-center" aria-label="WebSolutions Logic Home">
+              <img
+                src={logoWhiteImg}
+                alt="WebSolutions Logic"
+                className="h-11 w-auto object-contain"
+              />
             </Link>
 
             <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
@@ -93,15 +87,15 @@ export default function Footer() {
                 href="mailto:hello@websolutions.edu.in"
                 className="flex items-center gap-2.5 font-semibold text-white hover:text-brand-light transition-colors"
               >
-                <Mail className="w-4 h-4 text-brand shrink-0" />
+                <Mail className="w-4 h-4 text-white shrink-0" />
                 <span>hello@websolutions.edu.in</span>
               </a>
               <div className="flex items-center gap-2.5 text-neutral-300 font-medium">
-                <MapPin className="w-4 h-4 text-brand shrink-0" />
+                <MapPin className="w-4 h-4 text-white shrink-0" />
                 <span>Nagpur, Maharashtra, India</span>
               </div>
               <div className="flex items-center gap-2.5 text-neutral-400">
-                <Clock className="w-4 h-4 text-brand shrink-0" />
+                <Clock className="w-4 h-4 text-white shrink-0" />
                 <span>Mon – Sat · 10:00 AM – 7:00 PM IST</span>
               </div>
             </div>

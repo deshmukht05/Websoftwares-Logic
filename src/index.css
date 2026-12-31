@@ -5,26 +5,26 @@
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --font-display: "Bodoni Seventytwo ITC Bold Italic", Georgia, serif;
 
-  /* Primary: #CE4F2F */
-  --color-brand: #ce4f2f;
-  --color-brand-dark: #a93c21;
-  --color-brand-light: #f28366;
-  --color-brand-soft: #fdf4f1;
-  --color-brand-border: #f2d1c6;
+  /* Primary (from logo "Solutions"): #54007E */
+  --color-brand: #54007e;
+  --color-brand-dark: #3b005a;
+  --color-brand-light: #c07bff;
+  --color-brand-soft: #f7effb;
+  --color-brand-border: #dfc6ee;
 
-  /* Secondary: Black */
-  --color-secondary: #0a0a0c;
-  --color-secondary-dark: #1f1f24;
-  --color-secondary-soft: #f4f4f6;
-  --color-secondary-border: #d8d8df;
+  /* Secondary (from logo "Web" / "Logic"): #120624 */
+  --color-secondary: #120624;
+  --color-secondary-dark: #1e0b38;
+  --color-secondary-soft: #f3eff7;
+  --color-secondary-border: #d6cce3;
 
-  /* Third: #8E1523 */
+  /* Third (unchanged): #8E1523 */
   --color-highlight: #8e1523;
   --color-highlight-light: #e05263;
 
-  /* Base Neutrals */
-  --color-obsidian: #0a0a0c;
-  --color-charcoal: #141418;
+  /* Base Neutrals aligned to logo dark shade */
+  --color-obsidian: #120624;
+  --color-charcoal: #1e0b38;
 }
 
 /* Global Smooth Scrolling across all pages & anchors */
@@ -37,12 +37,25 @@ body {
   overflow-x: hidden;
 }
 
-.ws-hero-bg {
-  background-color: #0a0a0c;
+/* Tech blueprint grid + logo-inspired pixel texture with soft light theme glow */
+.ws-subtle-texture {
+  background-color: #f7f4fb;
   background-image:
-    radial-gradient(circle at 84% 20%, rgba(142, 21, 35, 0.62) 0%, transparent 50%),
-    radial-gradient(circle at 12% 88%, rgba(142, 21, 35, 0.38) 0%, transparent 46%),
-    linear-gradient(135deg, #0a0a0c 0%, #19070b 54%, #3c0a13 100%);
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.72) 86%, #ffffff 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M96 0H0v96' fill='none' stroke='%2354007E' stroke-opacity='0.075' stroke-width='1'/%3E%3Cpath d='M48 0v96M0 48h96' fill='none' stroke='%2354007E' stroke-opacity='0.045' stroke-width='1'/%3E%3Cpath d='M45 48h6M48 45v6' stroke='%2354007E' stroke-opacity='0.24' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='14' y='14' width='5' height='5' rx='1' fill='%2354007E' fill-opacity='0.09'/%3E%3Crect x='74' y='66' width='4' height='4' rx='1' fill='%238E1523' fill-opacity='0.08'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 18%, rgba(192, 123, 255, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(142, 21, 35, 0.11) 0%, transparent 44%),
+    linear-gradient(180deg, #fbf9fe 0%, #f4eef9 52%, #faf7fd 100%);
+  background-size: 100% 100%, 96px 96px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat, repeat, no-repeat, no-repeat, no-repeat;
+}
+
+.ws-hero-bg {
+  background-color: #120624;
+  background-image:
+    radial-gradient(circle at 84% 20%, rgba(142, 21, 35, 0.58) 0%, transparent 50%),
+    radial-gradient(circle at 12% 88%, rgba(84, 0, 126, 0.48) 0%, transparent 48%),
+    linear-gradient(135deg, #120624 0%, #1b0726 54%, #3c0a13 100%);
 }
 
 @keyframes wsPageEnter {

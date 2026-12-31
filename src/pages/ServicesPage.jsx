@@ -110,7 +110,7 @@ export default function ServicesPage({ openModal }) {
               Transparent Delivery
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-obsidian">
-              How We Work — <span className="font-display text-highlight">4-Step Process</span>
+              How We Work — <span className="font-display text-brand">4-Step Process</span>
             </h2>
           </ScrollReveal>
 

@@ -36,7 +36,7 @@ export default function LoginPage({ showToast }) {
             <Lock className="w-5 h-5" />
           </div>
           <h1 className="text-2xl font-extrabold text-obsidian">
-            Sign in to your <span className="font-display text-highlight">Portal</span>
+            Sign in to your <span className="font-display text-brand">Portal</span>
           </h1>
           <p className="text-sm text-neutral-700 mt-1.5 leading-relaxed">
             Access your live course modules, handbooks, and earned certificates.

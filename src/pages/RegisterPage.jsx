@@ -38,7 +38,7 @@ export default function RegisterPage({ showToast }) {
             <UserPlus className="w-5 h-5" />
           </div>
           <h1 className="text-2xl font-extrabold text-obsidian">
-            Create your <span className="font-display text-highlight">Account</span>
+            Create your <span className="font-display text-brand">Account</span>
           </h1>
           <p className="text-sm text-neutral-700 mt-1.5 leading-relaxed">
             Register as a learner or client to track training progress and project milestones.

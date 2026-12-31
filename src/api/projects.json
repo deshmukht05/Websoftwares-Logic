@@ -8,7 +8,7 @@
     "metrics": "Multi-branch sync · Automated GST PDF invoices",
     "tags": ["React.js", "Tailwind CSS", "Node.js", "MySQL", "PDF Engine"],
     "liveStatus": "Live in Production",
-    "gradient": "from-[#CE4F2F] via-[#5C2113] to-[#0A0A0C]"
+    "gradient": "from-[#54007E] via-[#2D0845] to-[#120624]"
   },
   {
     "id": "proj-edtech-portal",
@@ -19,7 +19,7 @@
     "metrics": "Live batch tracking · Instant QR verification",
     "tags": ["React.js", "RBAC", "Express", "REST API", "Technical SEO"],
     "liveStatus": "Live Platform",
-    "gradient": "from-[#1C1C22] via-[#2D1410] to-[#0A0A0C]"
+    "gradient": "from-[#1E0B38] via-[#2A0E42] to-[#120624]"
   },
   {
     "id": "proj-clinic-web",
@@ -30,6 +30,6 @@
     "metrics": "Mobile-first SEO · Online booking funnel",
     "tags": ["React.js", "Tailwind CSS", "Schema.org", "Responsive UI"],
     "liveStatus": "Live in Production",
-    "gradient": "from-[#A93C21] via-[#3A160E] to-[#0A0A0C]"
+    "gradient": "from-[#3B005A] via-[#240736] to-[#120624]"
   }
 ]

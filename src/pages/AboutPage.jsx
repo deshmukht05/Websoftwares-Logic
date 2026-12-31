@@ -91,7 +91,7 @@ export default function AboutPage({ openModal }) {
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-obsidian">
               Principles Behind{' '}
-              <span className="font-display text-highlight">Every Cohort &amp; Build</span>
+              <span className="font-display text-brand">Every Cohort &amp; Build</span>
             </h2>
           </ScrollReveal>
 
@@ -123,7 +123,7 @@ export default function AboutPage({ openModal }) {
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-obsidian">
               Engineering &amp;{' '}
-              <span className="font-display text-highlight">Mentorship Leadership</span>
+              <span className="font-display text-brand">Mentorship Leadership</span>
             </h2>
           </ScrollReveal>
 

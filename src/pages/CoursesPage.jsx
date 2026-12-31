@@ -312,7 +312,7 @@ export default function CoursesPage({ openModal }) {
               Compare Learning Plans
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-obsidian">
-              Choose the <span className="font-display text-highlight">Right Training Tier</span>
+              Choose the <span className="font-display text-brand">Right Training Tier</span>
             </h2>
           </ScrollReveal>
           <div className="grid md:grid-cols-3 gap-7 items-stretch">

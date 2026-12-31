@@ -35,7 +35,7 @@ export default function TiltCard3D({ children, className = '', maxTilt = 10, pop
           className="pointer-events-none absolute -inset-3 rounded-[30px] blur-2xl transition-opacity duration-500"
           style={{
             background:
-              'radial-gradient(circle at 30% 20%, rgba(206, 79, 47, 0.45), transparent 60%), radial-gradient(circle at 80% 85%, rgba(142, 21, 35, 0.55), transparent 60%)',
+              'radial-gradient(circle at 30% 20%, rgba(144, 12, 198, 0.45), transparent 60%), radial-gradient(circle at 80% 85%, rgba(142, 21, 35, 0.55), transparent 60%)',
             opacity: isHovering ? 0.9 : 0.55,
           }}
         />

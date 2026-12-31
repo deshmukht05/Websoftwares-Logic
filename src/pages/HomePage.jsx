@@ -48,7 +48,7 @@ function FaqAccordionItem({ item, isOpen, onToggle }) {
         <div className="flex items-start gap-3.5 min-w-0">
           <span
             className={`text-xs font-extrabold tracking-wider mt-1 shrink-0 transition-colors duration-150 ${
-              isOpen ? 'text-brand-light' : 'text-brand'
+              'text-white'
             }`}
           >
             {item.number}
@@ -252,7 +252,7 @@ export default function HomePage({ openModal }) {
       </section>
 
       {/* Core Solutions — High-Contrast Light Surface */}
-      <section className="bg-neutral-100 border-b border-neutral-200/90 py-18">
+      <section className="ws-subtle-texture py-18 pb-22">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-block px-3 py-1 rounded-full bg-brand-soft border border-brand-border text-xs font-bold uppercase tracking-wider text-brand-dark">
@@ -260,7 +260,7 @@ export default function HomePage({ openModal }) {
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-obsidian">
               Three Pillars Built for{' '}
-              <span className="font-display text-highlight">Growth &amp; Career Readiness</span>
+              <span className="font-display text-brand">Growth &amp; Career Readiness</span>
             </h2>
           </ScrollReveal>
 
@@ -322,7 +322,7 @@ export default function HomePage({ openModal }) {
                 Career Accelerators
               </span>
               <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-obsidian">
-                Popular <span className="font-display text-highlight">Live Coding Tracks</span>
+                Popular <span className="font-display text-brand">Live Coding Tracks</span>
               </h2>
             </div>
             <Link
