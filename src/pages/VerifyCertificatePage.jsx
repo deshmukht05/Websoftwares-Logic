@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import certificatesData from '../api/certificates.json';
 import Breadcrumb from '../components/common/Breadcrumb';
+import HeroBackdrop from '../components/common/HeroBackdrop';
+import heroVerifyBg from '../assets/hero-verify-bg.jpg';
 
 const SAMPLE_IDS = Object.keys(certificatesData);
 
@@ -78,30 +80,44 @@ export default function VerifyCertificatePage({ showToast }) {
 
   return (
     <div className="bg-neutral-50 min-h-[80vh] ws-animate-fade">
-      {/* Black & #8E1523 Combined Header Background */}
-      <section className="ws-hero-bg text-white border-b border-white/10 pt-10 pb-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Twilight Verification Studio Hero Header with Balanced Scrim & Staggered Fade-In */}
+      <section className="relative ws-hero-bg text-white border-b border-white/10 pt-10 pb-14 overflow-hidden">
+        <HeroBackdrop image={heroVerifyBg} />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb dark items={[{ label: 'Verify Certificate' }]} className="mb-7" />
 
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-neutral-100 text-xs font-semibold border border-white/15">
+              <div
+                style={{ '--delay': '60ms' }}
+                className="ws-hero-stagger inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian/55 backdrop-blur-md text-neutral-100 text-xs font-semibold border border-white/20"
+              >
                 <ShieldCheck className="w-4 h-4 text-brand-light" />
                 <span>QR &amp; Hash-Backed Registry</span>
               </div>
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08]">
+              <h1
+                style={{ '--delay': '150ms' }}
+                className="ws-hero-stagger text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08] drop-shadow-[0_2px_16px_rgba(8,2,18,0.45)]"
+              >
                 Verify a{' '}
                 <span className="font-display text-brand-light font-bold">Web Solutions</span>{' '}
                 Certificate
               </h1>
-              <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-xl">
+              <p
+                style={{ '--delay': '240ms' }}
+                className="ws-hero-stagger text-neutral-200 text-sm sm:text-base leading-relaxed max-w-xl"
+              >
                 Confirm course completion, capstone project details, and active status using the
                 unique credential ID printed on any Web Solutions graduate certificate.
               </p>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl bg-black/55 backdrop-blur-md text-white p-6 sm:p-7 border border-white/15 shadow-2xl">
+              <div
+                style={{ '--delay': '220ms' }}
+                className="ws-hero-stagger ws-glass-card rounded-2xl text-white p-6 sm:p-7"
+              >
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-light mb-3">
                   Instant Credential Lookup
                 </p>
@@ -119,20 +135,20 @@ export default function VerifyCertificatePage({ showToast }) {
                   </div>
                   <button
                     type="submit"
-                    className="px-6 py-3 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm transition-colors cursor-pointer shrink-0"
+                    className="ws-btn-press px-6 py-3 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm cursor-pointer shrink-0"
                   >
                     Verify ID
                   </button>
                 </form>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-neutral-400">
+                <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-neutral-300">
                   <span>Try a sample ID:</span>
                   {SAMPLE_IDS.map((id) => (
                     <button
                       key={id}
                       type="button"
                       onClick={() => handleSampleClick(id)}
-                      className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-brand/40 text-neutral-100 font-mono transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-white/12 hover:bg-brand/50 border border-white/15 text-neutral-100 font-mono transition-colors cursor-pointer"
                     >
                       {id}
                     </button>

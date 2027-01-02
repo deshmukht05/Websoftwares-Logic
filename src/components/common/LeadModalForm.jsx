@@ -23,13 +23,13 @@ export default function LeadModalForm({ type = 'demo', subject, onClose, onSucce
   return createPortal(
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-[#0B0318]/70 backdrop-blur-md flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-neutral-300"
+        className="bg-white/92 backdrop-blur-xl rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-white/40"
       >
         <div className="flex items-start justify-between px-6 py-4 border-b border-brand-border bg-brand-soft shrink-0">
           <div className="pr-4">
@@ -91,13 +91,13 @@ export default function LeadModalForm({ type = 'demo', subject, onClose, onSucce
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-neutral-300 text-sm font-semibold text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer"
+              className="ws-btn-sweep px-4 py-2.5 rounded-xl border border-neutral-300 text-sm font-semibold text-neutral-700 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
+              className="ws-btn-press px-5 py-2.5 rounded-xl bg-[#6D12A3] hover:bg-brand-dark text-white text-sm font-bold cursor-pointer"
             >
               {isDemo ? 'Confirm Free Demo' : 'Submit Quote Request'}
             </button>

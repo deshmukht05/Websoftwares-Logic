@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  CheckCircle2,
   ArrowRight,
   X,
   ShieldCheck,
@@ -21,7 +20,9 @@ import {
 import coursesData from '../api/courses.json';
 import CourseCard from '../components/common/CourseCard';
 import Breadcrumb from '../components/common/Breadcrumb';
+import HeroBackdrop from '../components/common/HeroBackdrop';
 import ScrollReveal from '../components/common/ScrollReveal';
+import heroCoursesBg from '../assets/hero-courses-bg.jpg';
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
 
@@ -119,37 +120,51 @@ export default function CoursesPage({ openModal }) {
 
   return (
     <div className="ws-animate-fade bg-white">
-      {/* Black & #8E1523 Combined Header Background */}
+      {/* Twilight Coding Studio Hero Header with Balanced Scrim & Staggered Fade-In */}
       <section className="relative ws-hero-bg text-white border-b border-white/10 pt-10 pb-14 sm:pt-12 sm:pb-16 overflow-hidden">
+        <HeroBackdrop image={heroCoursesBg} />
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb dark items={[{ label: 'Courses' }]} className="mb-7" />
 
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-neutral-100">
+              <span
+                style={{ '--delay': '60ms' }}
+                className="ws-hero-stagger inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian/55 backdrop-blur-md border border-white/20 text-[11px] font-bold uppercase tracking-wider text-neutral-100"
+              >
                 <Sparkles className="w-3.5 h-3.5 text-brand-light" />
                 <span>2027 Live Batches · Web Dev, QA &amp; Core Code</span>
               </span>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
+              <h1
+                style={{ '--delay': '150ms' }}
+                className="ws-hero-stagger text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.03em] leading-[1.06] text-white drop-shadow-[0_2px_16px_rgba(8,2,18,0.45)]"
+              >
                 IT Courses &amp;{' '}
                 <span className="font-display text-brand-light font-bold">Live Training</span> in
                 Nagpur
               </h1>
 
-              <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
+              <p
+                style={{ '--delay': '240ms' }}
+                className="ws-hero-stagger text-base sm:text-lg text-neutral-200 leading-relaxed max-w-2xl"
+              >
                 Every web development, software testing, and programming track we teach—from C, C++
                 and Python to full-stack React and Playwright automation. Learn in live interactive
                 cohorts or 1-on-1 mentorship.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div
+                style={{ '--delay': '330ms' }}
+                className="ws-hero-stagger flex flex-wrap items-center gap-3 pt-1"
+              >
                 <button
                   type="button"
                   onClick={() =>
                     openModal({ type: 'demo', subject: 'Live Project IT Training Demo' })
                   }
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-semibold shadow-lg shadow-black/30 transition-colors cursor-pointer"
+                  className="ws-btn-press inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-semibold cursor-pointer"
                 >
                   <PlayCircle className="w-4 h-4 text-white" />
                   <span>Book Free Demo</span>
@@ -157,7 +172,7 @@ export default function CoursesPage({ openModal }) {
                 <button
                   type="button"
                   onClick={() => openModal({ type: 'brochure', brochureKind: 'courses' })}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 text-sm font-semibold transition-colors cursor-pointer"
+                  className="ws-btn-sweep inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidian/45 backdrop-blur-md text-white border border-white/25 text-sm font-semibold cursor-pointer"
                 >
                   <Download className="w-4 h-4 text-brand-light" />
                   <span>Download Brochure</span>
@@ -166,7 +181,10 @@ export default function CoursesPage({ openModal }) {
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-2xl bg-black/50 backdrop-blur-md text-white p-6 border border-white/15 shadow-xl">
+              <div
+                style={{ '--delay': '220ms' }}
+                className="ws-hero-stagger ws-glass-card rounded-2xl text-white p-6"
+              >
                 <p className="text-[11px] font-bold uppercase tracking-widest text-brand-light">
                   Training Snapshot
                 </p>
@@ -174,13 +192,13 @@ export default function CoursesPage({ openModal }) {
                   {COHORT_HIGHLIGHTS.map(({ icon: Icon, label, value }) => (
                     <div
                       key={label}
-                      className="flex items-center gap-3.5 pb-3 border-b border-white/10 last:border-b-0 last:pb-0"
+                      className="flex items-center gap-3.5 pb-3 border-b border-white/12 last:border-b-0 last:pb-0"
                     >
-                      <div className="w-9 h-9 rounded-xl bg-brand/20 text-brand-light flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-brand/25 border border-brand-light/25 text-brand-light flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div>
-                        <p className="text-[11px] uppercase tracking-wider text-neutral-400">
+                        <p className="text-[11px] uppercase tracking-wider text-neutral-300">
                           {label}
                         </p>
                         <p className="text-sm font-semibold text-white">{value}</p>
@@ -191,24 +209,27 @@ export default function CoursesPage({ openModal }) {
               </div>
 
               {bannerOpen && (
-                <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 relative text-white">
+                <div
+                  style={{ '--delay': '320ms' }}
+                  className="ws-hero-stagger ws-glass-card rounded-2xl p-4 relative text-white"
+                >
                   <button
                     type="button"
                     onClick={() => setBannerOpen(false)}
                     aria-label="Dismiss proof banner"
-                    className="absolute top-3 right-3 p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                    className="absolute top-3 right-3 p-1 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                   <div className="flex items-start gap-3 pr-6">
-                    <div className="w-9 h-9 rounded-xl bg-brand/20 border border-brand/35 text-brand-light flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-brand/25 border border-brand-light/30 text-brand-light flex items-center justify-center shrink-0">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white">
                         &ldquo;Will I get a real, verifiable certificate?&rdquo;
                       </p>
-                      <p className="text-xs text-neutral-300 mt-0.5 leading-relaxed">
+                      <p className="text-xs text-neutral-200 mt-0.5 leading-relaxed">
                         Every graduate gets a unique QR-backed credential linked to their capstone
                         project.
                       </p>
@@ -286,97 +307,18 @@ export default function CoursesPage({ openModal }) {
             </span>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 gap-7">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
             {filteredTracks.map((course, idx) => (
               <ScrollReveal
                 key={course.id}
-                delay={(idx % 2) * 110}
-                className="h-full flex"
+                delay={(idx % 3) * 110}
+                className="w-full h-full"
               >
                 <CourseCard
                   course={course}
                   showOutcomes
                   onBookDemo={(title) => openModal({ type: 'demo', subject: title })}
                 />
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Compare Learning Plans — High-Contrast Tier Cards */}
-      <section id="compare" className="bg-white py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-brand-soft border border-brand-border text-xs font-bold uppercase tracking-wider text-brand-dark">
-              Compare Learning Plans
-            </span>
-            <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-obsidian">
-              Choose the <span className="font-display text-brand">Right Training Tier</span>
-            </h2>
-          </ScrollReveal>
-          <div className="grid md:grid-cols-3 gap-7 items-stretch">
-            {coursesData.comparisonPlans.map((plan, idx) => (
-              <ScrollReveal key={plan.id} delay={idx * 110} className="h-full">
-                <div
-                  className={`h-full rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 ${
-                    plan.featured
-                      ? 'bg-obsidian text-white border-2 border-brand shadow-2xl shadow-black/25 md:-translate-y-2'
-                      : 'bg-white text-obsidian border border-neutral-300/90 border-t-4 border-t-brand shadow-md shadow-black/[0.06] hover:shadow-xl hover:border-brand hover:-translate-y-1'
-                  }`}
-                >
-                  <div>
-                    {plan.featured && (
-                      <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-bold bg-brand text-white">
-                        Recommended
-                      </span>
-                    )}
-                    <h3 className="text-xl font-extrabold">{plan.name}</h3>
-                    <p
-                      className={`mt-1 text-xs font-medium ${
-                        plan.featured ? 'text-neutral-300' : 'text-neutral-600'
-                      }`}
-                    >
-                      {plan.audience}
-                    </p>
-                    <p className="mt-4 text-3xl font-extrabold">{plan.price}</p>
-                    <ul
-                      className={`mt-6 space-y-3 rounded-xl p-4 border ${
-                        plan.featured
-                          ? 'bg-white/5 border-white/10'
-                          : 'bg-neutral-50 border-neutral-200'
-                      }`}
-                    >
-                      {plan.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2.5 text-sm">
-                          <CheckCircle2
-                            className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              plan.featured ? 'text-brand-light' : 'text-brand'
-                            }`}
-                          />
-                          <span
-                            className={
-                              plan.featured ? 'text-neutral-100' : 'text-obsidian font-medium'
-                            }
-                          >
-                            {feat}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openModal({ type: 'demo', subject: `${plan.name} Free Demo` })}
-                    className={`mt-8 w-full py-3 rounded-xl font-semibold text-sm shadow-xs transition-all cursor-pointer ${
-                      plan.featured
-                        ? 'bg-brand hover:bg-brand-dark text-white font-bold'
-                        : 'bg-obsidian hover:bg-brand text-white'
-                    }`}
-                  >
-                    Register for Free Demo
-                  </button>
-                </div>
               </ScrollReveal>
             ))}
           </div>

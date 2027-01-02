@@ -23,26 +23,43 @@
     {
       "id": "val-craft",
       "icon": "Code2",
+      "tag": "Core Craft",
       "title": "Engineering First",
-      "desc": "We prioritize fundamentals—data structures, clean architecture, semantic HTML, and maintainable APIs."
+      "desc": "We prioritize fundamentals—data structures, clean architecture, semantic HTML, and maintainable APIs.",
+      "highlights": [
+        "Data Structures",
+        "Clean Architecture",
+        "Semantic HTML",
+        "Maintainable APIs"
+      ]
     },
     {
       "id": "val-mentor",
       "icon": "Users",
+      "tag": "Direct Feedback",
       "title": "Small Mentor-Led Batches",
-      "desc": "Every student gets direct debugging support, line-by-line code reviews, and real capstone feedback."
+      "desc": "Every student gets direct debugging support, line-by-line code reviews, and real capstone feedback.",
+      "highlights": ["Live Debugging", "Code Reviews"]
     },
     {
       "id": "val-verify",
       "icon": "ShieldCheck",
+      "tag": "Proof of Work",
       "title": "Verifiable Outcomes",
-      "desc": "Graduates earn QR-backed certificates linked to real deployed projects that employers can inspect."
+      "desc": "Graduates earn QR-backed certificates linked to real deployed projects that employers can inspect.",
+      "highlights": ["QR Certificates", "Deployed Projects"]
     },
     {
       "id": "val-speed",
       "icon": "Rocket",
+      "tag": "Client Standard",
       "title": "Transparent Delivery",
-      "desc": "Client builds follow milestone blueprints with weekly staging demos and clear handover documentation."
+      "desc": "Client builds follow milestone blueprints with weekly staging demos and clear handover documentation.",
+      "highlights": [
+        "Milestone Blueprints",
+        "Weekly Staging Demos",
+        "Handover Docs"
+      ]
     }
   ],
   "teamRoles": [

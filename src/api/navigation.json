@@ -56,10 +56,6 @@
     {
       "label": "Core Programming",
       "path": "/courses?category=Core%20Programming"
-    },
-    {
-      "label": "Compare Plans",
-      "path": "/courses#compare"
     }
   ],
   "footerQuickLinks": [

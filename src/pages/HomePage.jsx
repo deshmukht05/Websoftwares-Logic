@@ -19,10 +19,19 @@ import coursesData from '../api/courses.json';
 import faqsData from '../api/faqs.json';
 import CourseCard from '../components/common/CourseCard';
 import TiltCard3D from '../components/common/TiltCard3D';
+import heroStudioBg from '../assets/hero-studio-bg.jpg';
+import homePillarWebsitesImg from '../assets/home-pillar-websites.jpg';
+import homePillarBillingImg from '../assets/home-pillar-billing.jpg';
+import homePillarTrainingImg from '../assets/home-pillar-training.jpg';
 import ScrollReveal from '../components/common/ScrollReveal';
 import { useAuth } from '../context/AuthContext';
 
 const ICON_MAP = { Globe, Receipt, GraduationCap };
+const PILLAR_MEDIA = {
+  'sol-websites': { img: homePillarWebsitesImg, tag: 'Web & SEO' },
+  'sol-billing': { img: homePillarBillingImg, tag: 'ERP & Billing' },
+  'sol-training': { img: homePillarTrainingImg, tag: 'Live Cohorts' },
+};
 
 const HERO_TRUST_POINTS = [
   'Live interactive cohorts',
@@ -46,11 +55,7 @@ function FaqAccordionItem({ item, isOpen, onToggle }) {
         className="w-full px-5 sm:px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
       >
         <div className="flex items-start gap-3.5 min-w-0">
-          <span
-            className={`text-xs font-extrabold tracking-wider mt-1 shrink-0 transition-colors duration-150 ${
-              'text-white'
-            }`}
-          >
+          <span className="text-xs font-extrabold tracking-wider mt-1 shrink-0 text-white">
             {item.number}
           </span>
           <span className="text-sm sm:text-base font-bold text-white leading-snug">
@@ -89,7 +94,9 @@ function FaqAccordionItem({ item, isOpen, onToggle }) {
 export default function HomePage({ openModal }) {
   const { isAuthenticated } = useAuth();
   const [openFaqId, setOpenFaqId] = useState(null);
+  const [activePillar, setActivePillar] = useState(0);
   const heroTracks = coursesData.tracks.slice(0, 3);
+  const totalPillars = solutionsData.coreSolutions.length;
 
   const leftFaqs = faqsData.slice(0, Math.ceil(faqsData.length / 2));
   const rightFaqs = faqsData.slice(Math.ceil(faqsData.length / 2));
@@ -100,41 +107,87 @@ export default function HomePage({ openModal }) {
 
   return (
     <div className="ws-animate-fade">
-      {/* Black & #8E1523 Combined Hero Background */}
+      {/* Hero Section with Balanced Twilight Studio Photography + Layered Scrim + Staggered Fade-In */}
       <section className="relative ws-hero-bg text-white border-b border-white/10 overflow-hidden">
+        {/* Realistic Twilight Studio Background Photo with Smooth Fade-In Reveal */}
+        <img
+          src={heroStudioBg}
+          alt=""
+          aria-hidden="true"
+          className="ws-hero-bg-reveal absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        />
+
+        {/* Directional Contrast Scrim: keeps text & glass form ultra-clear while letting studio depth breathe */}
         <div
-          className="absolute inset-0 pointer-events-none opacity-[0.07]"
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
+            background:
+              'linear-gradient(105deg, rgba(14, 5, 28, 0.84) 0%, rgba(18, 6, 36, 0.54) 50%, rgba(22, 6, 30, 0.62) 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(12, 4, 24, 0.45) 0%, rgba(18, 6, 36, 0.14) 50%, rgba(12, 4, 24, 0.65) 100%)',
+          }}
+        />
+
+        {/* Subtle Brand Color Grade Orbs (Purple Left / Crimson Right) */}
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full blur-3xl pointer-events-none opacity-35"
+          style={{
+            background: 'radial-gradient(circle, rgba(168, 68, 255, 0.55) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 right-0 w-[520px] h-[520px] rounded-full blur-3xl pointer-events-none opacity-30"
+          style={{
+            background: 'radial-gradient(circle, rgba(142, 21, 35, 0.62) 0%, transparent 70%)',
           }}
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-neutral-100">
+              <div
+                style={{ '--delay': '60ms' }}
+                className="ws-hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian/55 backdrop-blur-md border border-white/20 text-xs font-semibold text-neutral-100 shadow-sm"
+              >
                 <Sparkles className="w-3.5 h-3.5 text-brand-light" />
                 <span>2027 Live Batches Open · Nagpur &amp; Online Worldwide</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
+              <h1
+                style={{ '--delay': '150ms' }}
+                className="ws-hero-stagger text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-[-0.03em] leading-[1.06] text-white drop-shadow-[0_2px_18px_rgba(8,2,18,0.45)]"
+              >
                 Learn real engineering.{' '}
                 <span className="font-display text-brand-light font-bold">
                   Ship production software.
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-neutral-300 max-w-xl leading-relaxed">
+              <p
+                style={{ '--delay': '240ms' }}
+                className="ws-hero-stagger text-base sm:text-lg text-neutral-200 max-w-xl leading-relaxed"
+              >
                 Web Solutions pairs mentor-led live coding cohorts in C, C++, React, and Python
                 with custom business websites and GST billing software built by practicing
                 engineers.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div
+                style={{ '--delay': '330ms' }}
+                className="ws-hero-stagger flex flex-wrap items-center gap-3 pt-1"
+              >
                 <Link
                   to="/courses"
-                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-semibold shadow-lg shadow-black/30 transition-colors"
+                  className="ws-btn-press group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#6D12A3] hover:bg-brand-dark text-white text-sm font-semibold"
                 >
                   <span>Explore Courses</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -143,14 +196,17 @@ export default function HomePage({ openModal }) {
                 <button
                   type="button"
                   onClick={() => openModal({ type: 'demo', subject: 'Free Live Coding Demo' })}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 text-sm font-semibold transition-colors cursor-pointer"
+                  className="ws-btn-sweep inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-obsidian/45 backdrop-blur-md text-white border border-white/25 text-sm font-semibold cursor-pointer"
                 >
                   <PlayCircle className="w-4 h-4 text-brand-light" />
                   <span>Book Free Demo</span>
                 </button>
               </div>
 
-              <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm font-medium text-neutral-300">
+              <ul
+                style={{ '--delay': '420ms' }}
+                className="ws-hero-stagger flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm font-medium text-neutral-200"
+              >
                 {HERO_TRUST_POINTS.map((point) => (
                   <li key={point} className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-brand-light shrink-0" />
@@ -164,21 +220,21 @@ export default function HomePage({ openModal }) {
               <TiltCard3D
                 maxTilt={10}
                 popIn
-                className="rounded-3xl bg-white text-obsidian border border-white/20 p-4 sm:p-5"
+                className="ws-glass-card rounded-3xl text-white p-4 sm:p-5"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between px-2 pt-1">
                     <div>
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-brand-light">
                         Upcoming Cohorts
                       </p>
-                      <h2 className="text-sm font-bold text-obsidian mt-0.5">
+                      <h2 className="text-sm font-bold text-white mt-0.5">
                         Featured Live Tracks
                       </h2>
                     </div>
                     <Link
                       to="/courses"
-                      className="text-xs font-semibold text-brand hover:text-brand-dark inline-flex items-center gap-0.5"
+                      className="text-xs font-semibold text-brand-light hover:text-white inline-flex items-center gap-0.5 transition-colors"
                     >
                       <span>See all</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -190,26 +246,26 @@ export default function HomePage({ openModal }) {
                       <Link
                         key={track.id}
                         to={`/courses/${track.slug}`}
-                        className="group block rounded-2xl bg-brand-soft/60 border border-brand-border/80 hover:border-brand p-4 transition-all hover:shadow-sm"
+                        className="group block rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 hover:border-white/50 p-4 transition-all hover:shadow-lg hover:shadow-black/30"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <span className="inline-block text-[11px] font-semibold text-secondary-dark bg-secondary-soft px-2 py-0.5 rounded-md">
+                            <span className="inline-block text-[11px] font-semibold text-white bg-white/15 border border-white/15 px-2.5 py-0.5 rounded-md">
                               {track.level}
                             </span>
-                            <h3 className="mt-2 text-sm font-bold text-obsidian group-hover:text-brand transition-colors truncate">
+                            <h3 className="mt-2 text-sm font-bold text-white group-hover:underline underline-offset-4 decoration-white/70 transition-all truncate">
                               {track.title}
                             </h3>
-                            <div className="mt-1.5 flex items-center gap-3 text-xs text-neutral-500">
+                            <div className="mt-1.5 flex items-center gap-3 text-xs text-neutral-300">
                               <span className="inline-flex items-center gap-1">
-                                <Clock className="w-3.5 h-3.5" />
+                                <Clock className="w-3.5 h-3.5 text-brand-light" />
                                 {track.duration}
                               </span>
                               <span>•</span>
-                              <span className="font-semibold text-obsidian">{track.price}</span>
+                              <span className="font-semibold text-white">{track.price}</span>
                             </div>
                           </div>
-                          <div className="w-8 h-8 rounded-full bg-white border border-brand-border group-hover:bg-brand group-hover:border-brand group-hover:text-white text-neutral-600 flex items-center justify-center shrink-0 transition-colors">
+                          <div className="w-8 h-8 rounded-full bg-white/12 border border-white/20 group-hover:bg-brand group-hover:border-brand text-white flex items-center justify-center shrink-0 transition-colors">
                             <ArrowRight className="w-4 h-4" />
                           </div>
                         </div>
@@ -220,26 +276,26 @@ export default function HomePage({ openModal }) {
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
                     <Link
                       to="/verify.html"
-                      className="rounded-2xl bg-secondary-soft border border-secondary-border hover:border-obsidian p-3.5 flex items-center gap-2.5 transition-colors"
+                      className="ws-btn-sweep rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-3.5 flex items-center gap-2.5 text-white"
                     >
-                      <div className="w-8 h-8 rounded-xl bg-white text-obsidian flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0">
                         <ShieldCheck className="w-4 h-4" />
                       </div>
                       <div className="leading-tight min-w-0">
-                        <p className="text-xs font-bold text-obsidian">Verify Cert</p>
-                        <p className="text-[11px] text-neutral-500 truncate">QR Registry</p>
+                        <p className="text-xs font-bold text-white">Verify Cert</p>
+                        <p className="text-[11px] text-neutral-300 truncate">QR Registry</p>
                       </div>
                     </Link>
 
                     <Link
                       to={isAuthenticated ? '/portal' : '/login'}
-                      className="rounded-2xl bg-obsidian hover:bg-brand text-white p-3.5 flex items-center justify-between transition-colors"
+                      className="ws-btn-press rounded-2xl bg-[#6D12A3] hover:bg-brand-dark border border-white/20 text-white p-3.5 flex items-center justify-between"
                     >
                       <div className="leading-tight min-w-0">
                         <p className="text-xs font-bold">
                           {isAuthenticated ? 'Client Portal' : 'Portal Login'}
                         </p>
-                        <p className="text-[11px] text-neutral-300 truncate">Track progress</p>
+                        <p className="text-[11px] text-neutral-200 truncate">Track progress</p>
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-brand-light shrink-0" />
                     </Link>
@@ -251,11 +307,11 @@ export default function HomePage({ openModal }) {
         </div>
       </section>
 
-      {/* Core Solutions — High-Contrast Light Surface */}
-      <section className="ws-subtle-texture py-18 pb-22">
+      {/* Core Solutions — 3D Stacked Perspective Photo Deck + Synchronized Interactive Index */}
+      <section className="ws-subtle-texture py-18 pb-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-brand-soft border border-brand-border text-xs font-bold uppercase tracking-wider text-brand-dark">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-14">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-brand-soft ring-1 ring-brand-border/80 text-xs font-bold uppercase tracking-wider text-brand-dark">
               Core Solutions
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-obsidian">
@@ -264,51 +320,207 @@ export default function HomePage({ openModal }) {
             </h2>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-3 gap-7">
-            {solutionsData.coreSolutions.map((sol, idx) => {
-              const Icon = ICON_MAP[sol.icon] || Globe;
-              return (
-                <ScrollReveal key={sol.id} delay={idx * 110} className="h-full">
-                  <article className="group h-full bg-white rounded-2xl border border-neutral-300/90 border-t-4 border-t-brand p-7 shadow-md shadow-black/[0.06] hover:shadow-xl hover:shadow-black/10 hover:border-brand hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="w-12 h-12 rounded-xl bg-obsidian group-hover:bg-brand text-white flex items-center justify-center shadow-sm transition-colors">
-                          <Icon className="w-6 h-6" />
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column: Smooth Interactive Pillar Index */}
+            <div className="lg:col-span-5 order-2 lg:order-1 space-y-3.5">
+              {solutionsData.coreSolutions.map((sol, idx) => {
+                const Icon = ICON_MAP[sol.icon] || Globe;
+                const media = PILLAR_MEDIA[sol.id] || {
+                  img: homePillarWebsitesImg,
+                  tag: 'Studio Pillar',
+                };
+                const isActive = idx === activePillar;
+                const stepNum = String(idx + 1).padStart(2, '0');
+
+                return (
+                  <div
+                    key={sol.id}
+                    onMouseEnter={() => setActivePillar(idx)}
+                    onClick={() => setActivePillar(idx)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActivePillar(idx);
+                      }
+                    }}
+                    className={`relative rounded-3xl p-5 sm:p-6 cursor-pointer transition-all duration-300 ease-out ${
+                      isActive
+                        ? 'bg-white ring-1 ring-obsidian/12 shadow-[0_14px_34px_-12px_rgba(18,6,36,0.16)]'
+                        : 'bg-white/60 hover:bg-white/90 ring-1 ring-obsidian/8'
+                    }`}
+                  >
+                    {/* Smooth Left Active Indicator Pill */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-6 bottom-6 w-1 rounded-r-full bg-brand transition-all duration-300 ease-out ${
+                        isActive ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-50'
+                      }`}
+                    />
+
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div
+                          className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                            isActive
+                              ? 'bg-obsidian text-white shadow-sm'
+                              : 'bg-[#f4effa] text-obsidian ring-1 ring-obsidian/10'
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" />
                         </div>
-                        <span className="text-xs font-extrabold tracking-widest text-neutral-400 group-hover:text-brand transition-colors">
-                          0{idx + 1}
-                        </span>
+
+                        <div className="min-w-0">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-dark block">
+                            {stepNum} · {media.tag}
+                          </span>
+                          <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-obsidian truncate">
+                            {sol.title}
+                          </h3>
+                        </div>
                       </div>
 
-                      <h3 className="text-xl font-extrabold text-obsidian">{sol.title}</h3>
-                      <p className="mt-2.5 text-sm text-neutral-700 leading-relaxed">{sol.desc}</p>
-
-                      <ul className="mt-5 space-y-2.5 bg-neutral-50 rounded-xl p-3.5 border border-neutral-200">
-                        {sol.highlights.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-center gap-2.5 text-xs font-semibold text-obsidian"
-                          >
-                            <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-7 pt-5 border-t border-neutral-200">
-                      <Link
-                        to={sol.targetPath}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-obsidian hover:bg-brand text-white font-semibold text-sm shadow-xs transition-colors"
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                          isActive
+                            ? 'bg-brand-soft text-brand rotate-0'
+                            : 'bg-transparent text-obsidian/40 -rotate-45'
+                        }`}
                       >
-                        <span>Learn More</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                      </Link>
+                        <ArrowRight className="w-4 h-4" />
+                      </span>
                     </div>
-                  </article>
-                </ScrollReveal>
-              );
-            })}
+
+                    {/* Pure CSS Smooth Grid-Row Expansion (zero jump) */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="pt-4">
+                          <p className="text-sm text-neutral-700 leading-relaxed">{sol.desc}</p>
+
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {sol.highlights.map((item) => (
+                              <span
+                                key={item}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#f8f5fc] text-obsidian/85 ring-1 ring-obsidian/10"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 text-brand shrink-0" />
+                                <span>{item}</span>
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="mt-5">
+                            <Link
+                              to={sol.targetPath}
+                              onClick={(e) => e.stopPropagation()}
+                              className="ws-btn-press inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-obsidian hover:bg-brand text-white text-xs font-bold"
+                            >
+                              <span>Explore {sol.title}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right Column: GPU-Smooth 3D Stacked Perspective Photo Deck */}
+            <div className="lg:col-span-7 order-1 lg:order-2">
+              <div className="relative h-[320px] sm:h-[420px] lg:h-[470px] w-full pr-6 sm:pr-12 pb-6 sm:pb-8">
+                {solutionsData.coreSolutions.map((sol, idx) => {
+                  const Icon = ICON_MAP[sol.icon] || Globe;
+                  const media = PILLAR_MEDIA[sol.id] || {
+                    img: homePillarWebsitesImg,
+                    tag: 'Studio Pillar',
+                  };
+                  const offset = (idx - activePillar + totalPillars) % totalPillars;
+                  const stepNum = String(idx + 1).padStart(2, '0');
+
+                  // Pure GPU transform & opacity states for butter-smooth 60fps shuffling
+                  const deckTransform =
+                    offset === 0
+                      ? 'translate3d(0px, 0px, 0px) scale(1) rotate(0deg)'
+                      : offset === 1
+                        ? 'translate3d(26px, 16px, 0px) scale(0.94) rotate(2deg)'
+                        : 'translate3d(48px, 30px, 0px) scale(0.88) rotate(3.8deg)';
+
+                  const deckZ = offset === 0 ? 30 : offset === 1 ? 20 : 10;
+                  const deckOpacity = offset === 0 ? 1 : offset === 1 ? 0.72 : 0.42;
+
+                  return (
+                    <div
+                      key={`deck-${sol.id}`}
+                      onClick={() => setActivePillar(idx)}
+                      style={{
+                        transform: deckTransform,
+                        zIndex: deckZ,
+                        opacity: deckOpacity,
+                      }}
+                      className={`absolute inset-0 mr-6 sm:mr-12 mb-6 sm:mb-8 rounded-[30px] bg-white p-2.5 sm:p-3 ring-1 ring-obsidian/12 shadow-[0_22px_50px_-16px_rgba(18,6,36,0.28)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+                        offset !== 0 ? 'cursor-pointer hover:opacity-90' : ''
+                      }`}
+                    >
+                      <div className="relative w-full h-full rounded-[22px] overflow-hidden bg-neutral-200">
+                        <img
+                          src={media.img}
+                          alt={sol.title}
+                          loading="lazy"
+                          className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                            offset === 0 ? 'scale-100' : 'scale-105'
+                          }`}
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/70 via-obsidian/10 to-obsidian/15"
+                        />
+
+                        {/* Top Floating Pillar Tag */}
+                        <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-obsidian shadow-md ring-1 ring-obsidian/10">
+                          <span className="w-6 h-6 rounded-full bg-obsidian text-white flex items-center justify-center">
+                            <Icon className="w-3.5 h-3.5" />
+                          </span>
+                          <span className="text-[11px] font-extrabold uppercase tracking-wider">
+                            {stepNum} · {media.tag}
+                          </span>
+                        </div>
+
+                        {/* Bottom Minimal Caption Bar on Active Card */}
+                        <div
+                          className={`absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl bg-obsidian/75 backdrop-blur-md border border-white/15 px-4 py-3 text-white transition-opacity duration-300 ${
+                            offset === 0 ? 'opacity-100' : 'opacity-0'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <p className="text-sm sm:text-base font-extrabold truncate">
+                              {sol.title}
+                            </p>
+                            <p className="text-[11px] text-neutral-300 truncate">
+                              {sol.highlights.join(' · ')}
+                            </p>
+                          </div>
+                          <Link
+                            to={sol.targetPath}
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`Explore ${sol.title}`}
+                            className="w-9 h-9 rounded-full bg-white text-obsidian hover:bg-brand hover:text-white flex items-center justify-center shrink-0 transition-colors"
+                          >
+                            <ArrowUpRight className="w-4 h-4" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>

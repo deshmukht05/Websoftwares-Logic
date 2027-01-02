@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Clock, CheckCircle2, Send } from 'lucide-react';
 import Breadcrumb from '../components/common/Breadcrumb';
+import HeroBackdrop from '../components/common/HeroBackdrop';
+import heroContactBg from '../assets/hero-contact-bg.jpg';
 
 const CONTACT_CHANNELS = [
   {
@@ -57,26 +59,37 @@ export default function ContactPage({ showToast }) {
 
   return (
     <div className="bg-neutral-100 min-h-[80vh] ws-animate-fade">
-      {/* Black & #8E1523 Combined Header Background */}
-      <section className="ws-hero-bg text-white border-b border-white/10 pt-10 pb-12">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Twilight Studio Hero Header with Balanced Scrim & Staggered Fade-In */}
+      <section className="relative ws-hero-bg text-white border-b border-white/10 pt-10 pb-14 overflow-hidden">
+        <HeroBackdrop image={heroContactBg} />
+
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb dark items={[{ label: 'Contact' }]} className="mb-7" />
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.06]">
+              <h1
+                style={{ '--delay': '90ms' }}
+                className="ws-hero-stagger text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.06] drop-shadow-[0_2px_16px_rgba(8,2,18,0.45)]"
+              >
                 Let&apos;s Talk{' '}
                 <span className="font-display text-brand-light font-bold">
                   Software &amp; Training
                 </span>
               </h1>
-              <p className="mt-3 text-neutral-300 text-sm sm:text-base leading-relaxed">
+              <p
+                style={{ '--delay': '190ms' }}
+                className="ws-hero-stagger mt-3 text-neutral-200 text-sm sm:text-base leading-relaxed"
+              >
                 Questions about upcoming C/C++ or Full-Stack live cohorts, custom business software,
                 or internships? Send us a note directly.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-neutral-100 shrink-0 self-start md:self-auto">
+            <div
+              style={{ '--delay': '260ms' }}
+              className="ws-hero-stagger inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian/55 backdrop-blur-md border border-white/20 text-xs font-semibold text-neutral-100 shrink-0 self-start md:self-auto shadow-lg"
+            >
               <span className="w-2 h-2 rounded-full bg-brand-light animate-pulse" />
               <span>Nagpur · IST Support Desk</span>
             </div>
@@ -193,7 +206,7 @@ export default function ContactPage({ showToast }) {
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-obsidian hover:bg-brand text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer"
+                className="ws-btn-press inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-obsidian hover:bg-brand text-white text-sm font-semibold cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 Send Message

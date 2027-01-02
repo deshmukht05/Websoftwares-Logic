@@ -181,7 +181,7 @@ export default function Footer() {
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/20 hover:border-brand hover:bg-brand text-white text-xs font-semibold transition-colors"
+              className="ws-btn-sweep inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/20 text-white text-xs font-semibold"
             >
               <span>Get in touch</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
